@@ -143,7 +143,7 @@ if (currentPath.includes("/body-map.html")) {
 
   const footerHTML = `
     <footer class="footer">
-      <nav class="footer-nav" aria-label="Quick Links"><a href="/index.html">Home</a><a href="/pages/client-forms.html">Client Forms</a><a href="/pages/flowmobile.html">FlowMobile</a><a href="/pages/corporate-wellness.html">FlowChair Anywhere</a><a href="/pages/private-events.html">Private Flow Events</a></nav>
+      <nav class="footer-nav" aria-label="Quick Links"><a href="/index.html">Home</a><a href="/pages/client-forms.html">Client Forms</a><a href="/pages/flowmobile.html">FlowMobile</a><a href="/pages/corporate-wellness.html">FlowChair Anywhere</a><a href="/pages/private-events.html">Private Flow Events</a><a href="/pages/for-the-people.html">FlowTherapy for the People</a></nav>
 
       <p>
         &copy; FlowTherapy • Move Better. Feel Better. Live Better.
