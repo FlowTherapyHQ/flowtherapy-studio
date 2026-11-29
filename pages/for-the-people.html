@@ -242,11 +242,71 @@
     .button-outline { background: transparent; border: 1px solid var(--amber); }
 
     @media (max-width: 700px) {
-      .hero { flex-wrap: wrap; }
-      .hero-copy { flex-basis: 100%; }
-      .hero img { width: min(100%, 240px); }
+      .site-nav {
+        width: min(100% - 1.25rem, 36rem);
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: clamp(.35rem, 2vw, .9rem);
+        padding-block: .2rem;
+      }
+      .brand {
+        display: grid;
+        min-height: 44px;
+        place-items: center;
+      }
+      .brand img {
+        width: clamp(44px, 10vw, 54px);
+      }
+      .nav-links {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, max-content);
+        justify-content: end;
+        gap: clamp(.2rem, 1vw, .45rem);
+        align-self: center;
+      }
+      .nav-links a {
+        display: grid;
+        min-height: 44px;
+        padding: .3rem clamp(.35rem, 1.4vw, .7rem);
+        place-items: center;
+        border-radius: .5rem;
+        font-size: clamp(.72rem, 2.65vw, .875rem);
+        line-height: 1.2;
+        text-align: center;
+      }
+
+      .hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding-block: 1.25rem 1.5rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.25rem, 10.6vw, 4rem);
+        font-size: min(11.5cqi, 4rem);
+        letter-spacing: -.045em;
+        line-height: 1.02;
+      }
+      .hero h1 em {
+        display: block;
+        width: max-content;
+        max-width: 100%;
+        margin-top: .04em;
+        margin-inline-start: auto;
+        font-size: .93em;
+        line-height: 1.13;
+      }
+      .hero p {
+        max-width: 39ch;
+        margin-top: .85rem;
+      }
+      .hero img {
+        width: calc(100% + 2rem);
+        margin-inline: -1rem;
+        border-radius: 0;
+      }
       .schedule, .event-actions { grid-template-columns: 1fr; }
-      .calendar { width: min(100%, 340px); }
+      .calendar { width: 100%; }
     }
   </style>
 </head>
@@ -301,6 +361,13 @@
         <p class="legend"><span class="star" aria-hidden="true">★</span> Confirmed public FlowChair event</p>
       </section>
     </div>
+    <div class="past-events">
+      <section class="action-card">
+        <h2 id="sponsor">Sponsor chair massage sessions</h2>
+        <p>Cover a block of sessions so guests at a community event can receive chair massage at no charge.</p>
+        <a class="button" href="corporate-wellness.html?interest=sponsorship#inquiry-form">Ask about sponsorship <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
     <section class="past-events" id="past-events" aria-labelledby="past-events-title" hidden>
   <h2 id="past-events-title">Past FlowChair Events</h2>
   <div class="event-list" id="past-event-list"></div>
@@ -315,9 +382,8 @@
         <a class="button" href="corporate-wellness.html#inquiry-form">Request FlowChair <span aria-hidden="true">→</span></a>
       </section>
       <section class="action-card">
-        <h2>Sponsor chair massage sessions</h2>
-        <p>Cover a block of sessions so guests at a community event can receive chair massage at no charge.</p>
-        <a class="button button-outline" href="mailto:hello@discoverflowtherapy.com?subject=Sponsor%20FlowChair%20sessions">Ask about sponsorship <span aria-hidden="true">→</span></a>
+        <h2>Explore FlowTherapy services</h2>
+        <p><a href="corporate-wellness.html">FlowChair Anywhere</a> · <a href="flowmobile.html">FlowMobile</a> · <a href="private-events.html">Private Flow Events</a></p>
       </section>
     </div>
   </footer>
@@ -410,7 +476,7 @@
         const hours = clock.formatRange(start, end);
         copy.append(
           element("h3", event.name),
-          element("p", `${fullDate.format(start)} · ${hours} Central`),
+          element("p", `${fullDate.format(start)} · ${hours}`),
           element("p", event.location)
         );
         if (event.details) copy.append(element("p", event.details));

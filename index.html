@@ -4435,6 +4435,32 @@ body.flowtherapy-home #ft-soul-button {
     <link rel="stylesheet" href="./assets/css/making-flow.css" />
   
     <style id="fm-ways-warm-mobile-20261020">
+      @media (max-width: 640px) {
+        #flowhub .fm-resource-feature {
+          grid-column: 1 / -1;
+          align-items: center;
+          padding: 14px 16px;
+          border-color: #b58b50;
+          background: linear-gradient(135deg, #123c50, #092e40);
+        }
+
+        #flowhub .fm-resource-feature h3 {
+          font-size: clamp(1.2rem, 4.5vw, 1.45rem);
+        }
+
+        #flowhub .fm-resource-feature p {
+          margin: 0;
+          font-size: .875rem;
+        }
+      }
+
+      @media (min-width: 1101px) {
+        #flowhub .fm-resource-grid {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          padding-right: 0;
+        }
+      }
+
       /* Scoped to More Ways to Flow; all original content and controls retained. */
       #ways.fm-ways {
         display: block !important;
@@ -4456,7 +4482,7 @@ body.flowtherapy-home #ft-soul-button {
       #ways .fm-section-intro .fm-swish { display: none !important; }
       #ways .fm-way-grid {
         display: grid !important;
-        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
         align-items: start !important;
         gap: 14px !important;
         margin: 0 !important;
@@ -4539,7 +4565,7 @@ body.flowtherapy-home #ft-soul-button {
       @media (min-width: 641px) and (max-width: 1100px) {
         #ways .fm-way-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
         #ways .fm-way-grid > article { grid-column: span 2 !important; }
-        #ways .fm-way-grid > article:nth-last-child(-n+2) { grid-column: span 3 !important; }
+
       }
  
 @media (max-width: 640px) {
@@ -5355,6 +5381,12 @@ body.flowtherapy-home #ft-soul-button {
       </a>
     </article>
 
+    <article>
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 7v7m16-7v7M24 34l-6-6a3.5 3.5 0 0 1 6-3 3.5 3.5 0 0 1 6 3Z"/></svg>
+      <h3>FlowTherapy for the People</h3>
+      <p>Find us at community events across Central Texas.</p>
+      <a class="fm-btn" href="./pages/for-the-people.html">See Events <span aria-hidden="true">→</span></a>
+    </article>
   </div>
 </section>
 
@@ -5567,6 +5599,11 @@ body.flowtherapy-home #ft-soul-button {
                 >Explore on Patreon →</a
               >
             </article>
+            <article class="fm-resource-feature">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 7v7m16-7v7M24 34l-6-6a3.5 3.5 0 0 1 6-3 3.5 3.5 0 0 1 6 3Z"/></svg>
+              <h3>FlowTherapy for the People</h3>
+              <p>Find therapeutic massage at local community events.</p>
+            </article>
           </div>
         </div>
       </section>
@@ -5719,6 +5756,7 @@ body.flowtherapy-home #ft-soul-button {
           >FlowGift</a>
           <a href="./pages/corporate-wellness.html">FlowChair</a>
           <a href="./pages/private-events.html">Private Flow Events</a>
+          <a href="./pages/for-the-people.html">FlowTherapy for the People</a>
         </div>
       </details>
 

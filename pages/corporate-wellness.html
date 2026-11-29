@@ -1010,6 +1010,10 @@
         border-radius: 70px 0 0 0;
       }
 
+      .hero-photo::after {
+        display: none;
+      }
+
       .section {
         padding: 26px 0;
       }
@@ -1475,6 +1479,7 @@
                 <option value="">Not sure yet</option>
                 <option>Workplace wellness</option>
                 <option>Community gathering</option>
+                <option value="Community sponsorship">Sponsor community chair massage sessions</option>
                 <option>Private event or conference</option>
                 <option> Individual sessions</option>
                 <option>Organization-paid experience — 90 minutes ($225)</option>
@@ -1547,6 +1552,9 @@
     });
     const inquiryForm = document.querySelector(".inquiry-form");
     const formStatus = document.getElementById("form-status");
+    if (new URLSearchParams(window.location.search).get("interest") === "sponsorship") {
+      document.getElementById("experience").value = "Community sponsorship";
+    }
     inquiryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const submitButton = inquiryForm.querySelector('button[type="submit"]');
