@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Find FlowChair Anywhere at upcoming community events across Central Texas.">
+  <title>FlowTherapy for the People | FlowTherapy Massage Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap">
+  <style>
+    .past-events { margin-top: 2rem; }
+    :root {
+      --ivory: #f8f5ed;
+      --navy: #0a2d40;
+      --ink: #405562;
+      --amber: #925100;
+      --gold: #f2c66d;
+      --line: #ddd2bc;
+      --paper: #fffdf8;
+      --font-body: Inter, system-ui, sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--navy);
+      font: 1rem/1.6 var(--font-body);
+    }
+    a { color: inherit; text-underline-offset: .2em; }
+    :focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem 1.5rem;
+      padding-block: .75rem;
+    }
+    .brand img { display: block; width: 96px; height: auto; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      align-self: end;
+    }
+    .nav-links a {
+      padding: .55rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: .7rem .7rem .2rem .2rem;
+      background: var(--paper);
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .nav-links a:hover {
+      background: #f9e4b8;
+      border-color: var(--amber);
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      padding-block: 1.75rem;
+    }
+    .hero-copy {
+      flex: 1;
+      min-width: 0;
+      container-type: inline-size;
+    }
+    h1 {
+      font-size: clamp(1.15rem, 4.4vw, 3.5rem);
+      font-size: min(6.7cqi, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    h1 em {
+      color: #b76c08;
+      font-weight: 600;
+      text-shadow: 0 0 .35em #f7bb5370, 0 0 .75em #ffc95e55;
+    }
+    @supports (background-clip: text) {
+      h1 em {
+        background: linear-gradient(175deg, #bd7409 12%, #db951c 48%, #b36906 85%);
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 .18em #ffbb4e75);
+        text-shadow: none;
+      }
+    }
+    @media (forced-colors: active) {
+      h1 em { color: CanvasText; background: none; filter: none; text-shadow: none; }
+    }
+    .hero p {
+      max-width: 48ch;
+      margin-top: .85rem;
+      color: var(--ink);
+      font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+    }
+    .hero img {
+      flex: none;
+      width: min(30%, 300px);
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+      border-radius: .75rem;
+    }
+    .button {
+      display: inline-block;
+      margin-top: .85rem;
+      padding: .5rem 1rem;
+      border-radius: 2rem;
+      background: var(--gold);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .schedule {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 325px);
+      align-items: start;
+      gap: 1.25rem;
+    }
+    h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.15rem); margin-bottom: .8rem; }
+    .event-list { display: grid; gap: .75rem; }
+    .event, .calendar {
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--paper);
+      padding: 1rem;
+    }
+    .event {
+      display: grid;
+      grid-template-columns: 3.6rem minmax(0, 1fr);
+      align-items: start;
+      gap: .85rem;
+      scroll-margin-top: 1rem;
+    }
+    .event:target { outline: 2px solid var(--amber); }
+    .event h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+    .event p { color: var(--ink); }
+    .event p + p { margin-top: .25rem; }
+    .date {
+      background: #f9e4b8;
+      border-radius: .5rem;
+      padding: .35rem;
+      text-align: center;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .date strong {
+      display: block;
+      font-size: 1.45rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: normal;
+      line-height: 1.15;
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .25rem;
+      margin-bottom: .5rem;
+    }
+    .calendar-header h2 {
+      margin: 0;
+      font: 600 1.05rem/1.25 var(--font-body);
+      text-align: center;
+    }
+    .calendar-header button {
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      background: var(--ivory);
+      color: var(--navy);
+      font: inherit;
+      cursor: pointer;
+    }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+    th, td {
+      height: 2.2rem;
+      text-align: center;
+      font-size: .875rem;
+      font-variant-numeric: tabular-nums;
+    }
+    th { color: var(--ink); font-weight: 600; }
+    .event-day {
+      display: grid;
+      place-content: center;
+      min-height: 2.2rem;
+      border-radius: .35rem;
+      background: #f9e4b8;
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .event-day:hover { text-decoration: underline; }
+    .star { color: var(--amber); }
+    .legend { margin-top: .5rem; color: var(--ink); font-size: .85rem; }
+
+    footer { margin-top: 1.75rem; border-top: 1px solid var(--line); }
+    .event-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-block: 1.5rem;
+    }
+    .action-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--paper);
+    }
+    .action-card + .action-card { background: #f5ead6; }
+    .action-card h2 { font-size: 1.35rem; margin-bottom: .4rem; }
+    .action-card p { color: var(--ink); margin-bottom: .9rem; }
+    .action-card .button { margin-top: auto; }
+    .action-card .button:hover { background: #f9e4b8; }
+    .button-outline { background: transparent; border: 1px solid var(--amber); }
+
+    @media (max-width: 700px) {
+      .hero { flex-wrap: wrap; }
+      .hero-copy { flex-basis: 100%; }
+      .hero img { width: min(100%, 240px); }
+      .schedule, .event-actions { grid-template-columns: 1fr; }
+      .calendar { width: min(100%, 340px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap site-nav" aria-label="Main navigation">
+      <a class="brand" href="../index.html">
+        <img src="../assets/images/flowtherapy-logo.png" alt="FlowTherapy Massage Co.">
+      </a>
+      <div class="nav-links">
+        <a href="corporate-wellness.html">FlowChair</a>
+        <a href="flowmobile.html">FlowMobile</a>
+        <a href="private-events.html">Private Flow Events</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">FlowTherapy <em>for the People</em></h1>
+        <p>Find FlowChair Anywhere at community events across Central Texas.</p>
+      </div>
+      <img id="community-photo" hidden
+           alt="Illustration of chair massage at an outdoor community market">
+    </section>
+
+    <div class="schedule">
+      <section id="upcoming" aria-labelledby="upcoming-title">
+        <h2 id="upcoming-title">Upcoming FlowChair Events</h2>
+        <div class="event-list" id="event-list"></div>
+        <noscript>Contact FlowTherapy for upcoming community event dates.</noscript>
+      </section>
+
+      <section class="calendar" aria-labelledby="calendar-title" id="calendar" hidden>
+        <div class="calendar-header">
+          <button type="button" id="previous-month" aria-label="Previous month">‹</button>
+          <h2 id="calendar-title" aria-live="polite"></h2>
+          <button type="button" id="next-month" aria-label="Next month">›</button>
+        </div>
+        <table aria-labelledby="calendar-title">
+          <thead>
+            <tr>
+              <th scope="col">Sun</th><th scope="col">Mon</th>
+              <th scope="col">Tue</th><th scope="col">Wed</th>
+              <th scope="col">Thu</th><th scope="col">Fri</th>
+              <th scope="col">Sat</th>
+            </tr>
+          </thead>
+          <tbody id="calendar-days"></tbody>
+        </table>
+        <p class="legend"><span class="star" aria-hidden="true">★</span> Confirmed public FlowChair event</p>
+      </section>
+    </div>
+    <section class="past-events" id="past-events" aria-labelledby="past-events-title" hidden>
+  <h2 id="past-events-title">Past FlowChair Events</h2>
+  <div class="event-list" id="past-event-list"></div>
+</section>
+  </main>
+
+  <footer>
+    <div class="wrap event-actions">
+      <section class="action-card">
+        <h2>Bring FlowChair to your event</h2>
+        <p>Offer short chair massage sessions at your market, workplace, or community gathering.</p>
+        <a class="button" href="corporate-wellness.html#inquiry-form">Request FlowChair <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="action-card">
+        <h2>Sponsor chair massage sessions</h2>
+        <p>Cover a block of sessions so guests at a community event can receive chair massage at no charge.</p>
+        <a class="button button-outline" href="mailto:hello@discoverflowtherapy.com?subject=Sponsor%20FlowChair%20sessions">Ask about sponsorship <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </footer>
+
+  <script>
+    // Add only confirmed public events. Use the Central Time offset for each event date.
+    const events = [
+      {
+        id: "killeen-holiday-market",
+        name: "Killeen Holiday Market",
+        starts: "2026-12-04T17:00:00-06:00",
+        ends: "2026-12-04T21:00:00-06:00",
+        location: "Mary Kemp Center, 420 North Gray Street, Killeen, TX 76541",
+        signUp: "FlowChair Anywhere and FlowTable Mini Sessions."
+      },
+      {
+        id: "troy-christmas-on-main",
+        name: "Christmas on Main Market",
+        starts: "2026-12-12T09:00:00-06:00",
+        ends: "2026-12-12T15:00:00-06:00",
+        location: "201 E. Main St., Troy, TX",
+        details: "Stop by the FlowChair Anywhere booth for seated chair massage."
+      }
+    ];
+
+    const zone = "America/Chicago";
+    const centralDay = new Intl.DateTimeFormat("en-US", {
+      timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"
+    });
+    const fullDate = new Intl.DateTimeFormat("en-US", {
+      timeZone: zone, weekday: "long", month: "long", day: "numeric"
+    });
+    const clock = new Intl.DateTimeFormat("en-US", {
+      timeZone: zone, hour: "numeric", minute: "2-digit"
+    });
+    const monthName = new Intl.DateTimeFormat("en-US", {
+      timeZone: "UTC", month: "long", year: "numeric"
+    });
+    const shortMonth = new Intl.DateTimeFormat("en-US", {
+      timeZone: zone, month: "short"
+    });
+
+    function dateKey(date) {
+      const parts = centralDay.formatToParts(date);
+      const get = type => parts.find(part => part.type === type).value;
+      return `${get("year")}-${get("month")}-${get("day")}`;
+    }
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    const eventList = document.querySelector("#event-list");
+    const calendarDays = document.querySelector("#calendar-days");
+    const calendarTitle = document.querySelector("#calendar-title");
+
+    function upcomingEvents() {
+      return events
+        .filter(event => Date.parse(event.ends) > Date.now())
+        .sort((a, b) => Date.parse(a.starts) - Date.parse(b.starts));
+    }
+
+    const firstEvent = upcomingEvents()[0];
+    const initialDate = firstEvent ? new Date(firstEvent.starts) : new Date();
+    const [year, month] = dateKey(initialDate).split("-").map(Number);
+    let visibleMonth = new Date(Date.UTC(year, month - 1, 1));
+
+    function renderEvents(upcoming) {
+      eventList.replaceChildren();
+      if (!upcoming.length) {
+        eventList.append(element("p", "New FlowChair pop-ups will appear here once confirmed."));
+        return;
+      }
+
+      for (const event of upcoming) {
+        const start = new Date(event.starts);
+        const end = new Date(event.ends);
+        const card = element("article", "", "event");
+        card.id = event.id;
+        card.tabIndex = -1;
+
+        const date = element("div", shortMonth.format(start), "date");
+        date.setAttribute("aria-hidden", "true");
+        date.append(element("strong", dateKey(start).slice(-2)));
+
+        const copy = element("div");
+        const hours = clock.formatRange(start, end);
+        copy.append(
+          element("h3", event.name),
+          element("p", `${fullDate.format(start)} · ${hours} Central`),
+          element("p", event.location)
+        );
+        if (event.details) copy.append(element("p", event.details));
+        if (event.signUp) copy.append(element("p", event.signUp));
+
+        card.append(date, copy);
+        eventList.append(card);
+      }
+    }
+
+    function renderCalendar(upcoming) {
+      const year = visibleMonth.getUTCFullYear();
+      const month = visibleMonth.getUTCMonth();
+      const firstWeekday = visibleMonth.getUTCDay();
+      const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+
+      calendarTitle.textContent = monthName.format(visibleMonth);
+      calendarDays.replaceChildren();
+
+      const eventsByDate = new Map();
+      for (const event of upcoming) {
+        const key = dateKey(new Date(event.starts));
+        const dayEvents = eventsByDate.get(key) || [];
+        dayEvents.push(event);
+        eventsByDate.set(key, dayEvents);
+      }
+
+      const cells = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+      for (let index = 0; index < cells; index += 7) {
+        const row = document.createElement("tr");
+        for (let weekday = 0; weekday < 7; weekday++) {
+          const day = index + weekday - firstWeekday + 1;
+          const cell = document.createElement("td");
+          if (day >= 1 && day <= daysInMonth) {
+            const key = new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
+            const dayEvents = eventsByDate.get(key);
+            if (dayEvents) {
+              const link = element("a", String(day), "event-day");
+              link.href = `#${dayEvents[0].id}`;
+              const names = dayEvents.map(event => event.name).join(", ");
+              link.setAttribute("aria-label", `${calendarTitle.textContent}, day ${day}: ${names}`);
+              const star = element("span", "★", "star");
+              star.setAttribute("aria-hidden", "true");
+              link.append(star);
+              link.addEventListener("click", () => {
+                document.getElementById(dayEvents[0].id).focus({ preventScroll: true });
+              });
+              cell.append(link);
+            } else {
+              cell.textContent = day;
+            }
+          }
+          row.append(cell);
+        }
+        calendarDays.append(row);
+      }
+    }
+
+    function renderPastEvents() {
+  const section = document.querySelector("#past-events");
+  const list = document.querySelector("#past-event-list");
+  const now = Date.now();
+
+  const pastEvents = events
+    .filter(event => Date.parse(event.ends) <= now)
+    .sort((a, b) => Date.parse(b.starts) - Date.parse(a.starts));
+
+  list.replaceChildren();
+  section.hidden = pastEvents.length === 0;
+
+  for (const event of pastEvents) {
+    const start = new Date(event.starts);
+    const card = element("article", "", "event");
+    card.id = event.id;
+
+    const date = element("div", shortMonth.format(start), "date");
+    date.setAttribute("aria-hidden", "true");
+    date.append(element("strong", dateKey(start).slice(-2)));
+
+    const copy = element("div");
+    copy.append(
+      element("h3", event.name),
+      element("p", `${fullDate.format(start)}, ${dateKey(start).slice(0, 4)}`),
+      element("p", event.location)
+    );
+    if (event.recap) copy.append(element("p", event.recap));
+
+    card.append(date, copy);
+    list.append(card);
+  }
+}
+
+function refresh() {
+  const upcoming = upcomingEvents();
+  renderEvents(upcoming);
+  renderCalendar(upcoming);
+  renderPastEvents();
+}
+
+    function changeMonth(amount) {
+      visibleMonth = new Date(Date.UTC(
+        visibleMonth.getUTCFullYear(), visibleMonth.getUTCMonth() + amount, 1
+      ));
+      renderCalendar(upcomingEvents());
+    }
+
+    document.querySelector("#previous-month").addEventListener("click", () => changeMonth(-1));
+    document.querySelector("#next-month").addEventListener("click", () => changeMonth(1));
+
+    const photo = document.querySelector("#community-photo");
+    photo.addEventListener("load", () => { photo.hidden = false; });
+    photo.src = "../assets/images/flowchair-community-black-silver.webp";
+
+    refresh();
+    document.querySelector("#calendar").hidden = false;
+    window.addEventListener("pageshow", refresh);
+  </script>
+</body>
+</html>
