@@ -4435,13 +4435,44 @@ body.flowtherapy-home #ft-soul-button {
     <link rel="stylesheet" href="./assets/css/making-flow.css" />
   
     <style id="fm-ways-warm-mobile-20261020">
+      #flowhub .fm-resource-grid > .fm-resource-feature { padding: 0; }
+      #flowhub .fm-resource-feature > a {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 16px 11px;
+        border-radius: inherit;
+        color: inherit;
+        font: inherit;
+        text-decoration: none;
+      }
+      @media (hover: hover) and (pointer: fine) {
+        #flowhub .fm-resource-feature:has(> a:hover) {
+          box-shadow: 0 12px 22px rgba(0, 12, 20, .42);
+        }
+      }
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        #flowhub .fm-resource-feature {
+          transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+        }
+        #flowhub .fm-resource-feature:has(> a:hover) {
+          transform: perspective(850px) translateY(-4px) rotateX(4deg);
+        }
+      }
+
+      #flowhub .fm-resource-feature > a:focus-visible {
+        outline: 2px solid #f2cb7d;
+        outline-offset: 3px;
+      }
+
       @media (max-width: 640px) {
         #flowhub .fm-resource-feature {
           grid-column: 1 / -1;
+        }
+
+        #flowhub .fm-resource-feature > a {
           align-items: center;
           padding: 14px 16px;
-          border-color: #b58b50;
-          background: linear-gradient(135deg, #123c50, #092e40);
         }
 
         #flowhub .fm-resource-feature h3 {
@@ -5600,9 +5631,11 @@ body.flowtherapy-home #ft-soul-button {
               >
             </article>
             <article class="fm-resource-feature">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 7v7m16-7v7M24 34l-6-6a3.5 3.5 0 0 1 6-3 3.5 3.5 0 0 1 6 3Z"/></svg>
-              <h3>FlowTherapy for the People</h3>
-              <p>Find therapeutic massage at local community events.</p>
+              <a href="./pages/for-the-people.html" aria-labelledby="flowhub-community-title">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 7v7m16-7v7M24 34l-6-6a3.5 3.5 0 0 1 6-3 3.5 3.5 0 0 1 6 3Z"/></svg>
+                <h3 id="flowhub-community-title">FlowTherapy for the People</h3>
+                <p>Find therapeutic massage at local community events.</p>
+              </a>
             </article>
           </div>
         </div>
