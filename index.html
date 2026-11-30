@@ -4869,6 +4869,51 @@ body.flowtherapy-home #ft-soul-button {
   <link rel="stylesheet" href="/assets/css/studio-mobile.css">
 <script defer src="/assets/js/studio-mobile.js"></script>
 <style>
+  @media (min-width: 641px) {
+    #ways.fm-ways {
+      padding-block: clamp(36px, 5vw, 72px) !important;
+      background: #f8f4eb !important;
+    }
+    #ways .fm-section-intro { margin-bottom: clamp(20px, 3vw, 42px) !important; }
+    #ways .fm-way-grid { gap: 0 !important; }
+    #ways .fm-way-grid > article,
+    #ways .fm-way-grid > article:last-child {
+      padding: clamp(16px, 2.5vw, 40px) !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    #ways .fm-way-grid > article:not(:nth-child(3n)) {
+      border-inline-end: 1px solid #d6bc93 !important;
+    }
+    #ways .fm-way-grid > article:nth-child(-n+3) {
+      border-block-end: 1px solid #d6bc93 !important;
+    }
+    #ways .fm-way-grid > article > svg {
+      background: transparent !important;
+      color: #925b1b !important;
+      padding: 3px !important;
+    }
+    #ways .fm-way-grid > article > a.fm-btn,
+    #ways .fm-way-grid > article > a.fm-btn:hover {
+      padding: 8px 0 !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      color: #13394e !important;
+      text-align: left !important;
+      transform: none !important;
+    }
+    #ways .fm-way-grid > article > a.fm-btn > span[aria-hidden] { color: #925b1b; }
+    #ways .fm-way-grid > article:hover .fm-way-action,
+    #ways .fm-way-grid > article:focus-within .fm-way-action {
+      text-decoration: underline;
+      text-decoration-color: #925b1b;
+      text-underline-offset: .25em;
+    }
+  }
   #ways .fm-way-grid > article { position: relative; }
   #ways .fm-way-grid > article > a.fm-btn { position: static !important; }
   #ways .fm-way-grid > article > a.fm-btn::after {
@@ -5342,7 +5387,7 @@ body.flowtherapy-home #ft-soul-button {
       <h3>FlowPass</h3>
       <p>Monthly massage memberships</p>
       <a class="fm-btn" aria-label="FlowPass" href="#flowpass"
-        data-plan-open="flowpass-explore"><span class="fm-way-action">View Details</span> <span aria-hidden="true">→</span></a>
+        data-plan-open="flowpass-explore"><span class="fm-way-action">Explore Memberships</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <!-- FLOWPACK -->
@@ -5358,7 +5403,7 @@ body.flowtherapy-home #ft-soul-button {
       <h3>FlowPack</h3>
       <p>Prepaid massage packages</p>
       <a class="fm-btn" aria-label="FlowPack" href="#flowpack"
-        data-plan-open="flowpack-explore"><span class="fm-way-action">View Details</span> <span aria-hidden="true">→</span></a>
+        data-plan-open="flowpack-explore"><span class="fm-way-action">Compare Packages</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <!-- FLOWGIFT -->
@@ -5415,7 +5460,7 @@ body.flowtherapy-home #ft-soul-button {
       <a class="fm-btn" aria-label="FlowChair"
         href="./pages/corporate-wellness.html"
         target="_blank"
-        rel="noopener noreferrer"><span class="fm-way-action">Learn More</span> <span aria-hidden="true">→</span></a>
+        rel="noopener noreferrer"><span class="fm-way-action">Explore Chair Massage</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <!-- PRIVATE EVENTS -->
@@ -5434,14 +5479,14 @@ body.flowtherapy-home #ft-soul-button {
       <a class="fm-btn" aria-label="Private Flow Events"
         href="./pages/private-events.html"
         target="_blank"
-        rel="noopener"><span class="fm-way-action">Get Started</span> <span aria-hidden="true">→</span></a>
+        rel="noopener"><span class="fm-way-action">Plan Your Event</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <article>
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 7v7m16-7v7M24 34l-6-6a3.5 3.5 0 0 1 6-3 3.5 3.5 0 0 1 6 3Z"/></svg>
       <h3>For The People</h3>
       <p>Find upcoming FlowChair pop-ups across Central Texas</p>
-      <a class="fm-btn" aria-label="For The People" href="./pages/for-the-people.html"><span class="fm-way-action">See Events</span> <span aria-hidden="true">→</span></a>
+      <a class="fm-btn" aria-label="For The People" href="./pages/for-the-people.html"><span class="fm-way-action">See Upcoming Events</span> <span aria-hidden="true">→</span></a>
     </article>
   </div>
 </section>
