@@ -4871,14 +4871,23 @@ body.flowtherapy-home #ft-soul-button {
 <style>
   @media (min-width: 641px) {
     #ways.fm-ways {
-      padding-block: clamp(36px, 5vw, 72px) !important;
+      padding-block: clamp(24px, 2vw, 32px) !important;
       background: #f8f4eb !important;
     }
-    #ways .fm-section-intro { margin-bottom: clamp(20px, 3vw, 42px) !important; }
+    #ways .fm-section-intro { margin-bottom: 18px !important; }
+    #ways .fm-section-intro h2 {
+      font-size: clamp(2.15rem, 3.4vw, 3.5rem) !important;
+    }
     #ways .fm-way-grid { gap: 0 !important; }
+    #ways .fm-way-grid > article:nth-child(3n+1) { padding-inline-start: 0 !important; }
+    #ways .fm-way-grid > article h3 {
+      font-size: clamp(1.2rem, 1.8vw, 1.75rem) !important;
+    }
+    #ways .fm-way-grid > article p { min-height: 0 !important; }
     #ways .fm-way-grid > article,
     #ways .fm-way-grid > article:last-child {
-      padding: clamp(16px, 2.5vw, 40px) !important;
+      padding: 18px clamp(12px, 1.8vw, 28px) !important;
+      gap: 6px 10px !important;
       background: transparent !important;
       border: 0 !important;
       border-radius: 0 !important;
@@ -4897,7 +4906,9 @@ body.flowtherapy-home #ft-soul-button {
     }
     #ways .fm-way-grid > article > a.fm-btn,
     #ways .fm-way-grid > article > a.fm-btn:hover {
-      padding: 8px 0 !important;
+      padding: 4px 0 !important;
+      min-height: 32px !important;
+      font-weight: 600 !important;
       background: transparent !important;
       border: 0 !important;
       border-radius: 0 !important;
