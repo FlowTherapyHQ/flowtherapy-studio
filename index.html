@@ -4873,6 +4873,41 @@ body.flowtherapy-home #ft-soul-button {
     <meta name="twitter:image" content="https://discoverflowtherapy.com/assets/images/warm-massage-dark-background.webp" />
   <link rel="stylesheet" href="/assets/css/studio-mobile.css">
 <script defer src="/assets/js/studio-mobile.js"></script>
+<style>
+  #ways .fm-way-grid > article { position: relative; }
+  #ways .fm-way-grid > article > a.fm-btn { position: static !important; }
+  #ways .fm-way-grid > article > a.fm-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  #ways .fm-way-grid > article:focus-within {
+    outline: 3px solid #aa7634;
+    outline-offset: 3px;
+  }
+  @media (max-width: 640px) {
+    #ways .fm-way-grid > article,
+    #ways .fm-way-grid > article:last-child {
+      grid-template-columns: 40px minmax(0, 1fr) auto !important;
+      grid-template-areas: "icon title button" "icon description button" !important;
+      padding: 14px 8px !important;
+    }
+    #ways .fm-way-grid > article > svg { align-self: center !important; }
+    #ways .fm-way-grid > article > a.fm-btn,
+    #ways .fm-way-grid > article > a.fm-btn:hover {
+      background: transparent !important;
+      color: #183153 !important;
+      font-size: 1.35rem !important;
+    }
+    #ways .fm-way-action { display: none; }
+    #ways .fm-way-grid > article:last-child {
+      margin-top: 6px !important;
+      background: #f7ead2 !important;
+      border-radius: 10px !important;
+    }
+  }
+</style>
 </head>
   <body class="flowtherapy-home fm-home">
 <studio-mobile-header></studio-mobile-header>
@@ -5287,10 +5322,7 @@ body.flowtherapy-home #ft-soul-button {
     
 <section class="fm-ways" id="ways">
   <div class="fm-section-intro">
-    <p class="fm-eyebrow">MORE WAYS TO FLOW</p>
-    <h2>Wellness Your Way</h2>
-    <p>Flexible options to fit your lifestyle.</p>
-    <span class="fm-swish" aria-hidden="true"></span>
+    <h2>More Ways to Flow</h2>
   </div>
 
   <div class="fm-way-grid">
@@ -5305,11 +5337,9 @@ body.flowtherapy-home #ft-soul-button {
         <path d="M24 33c-10-10-8-20 0-28 8 8 10 18 0 28Z"/>
       </svg>
       <h3>FlowPass</h3>
-      <p>Wellness Made Routine.</p>
-      <a class="fm-btn" href="#flowpass"
-        data-plan-open="flowpass-explore">
-        View Details <span aria-hidden="true">→</span>
-      </a>
+      <p>Monthly massage membership</p>
+      <a class="fm-btn" aria-label="FlowPass" href="#flowpass"
+        data-plan-open="flowpass-explore"><span class="fm-way-action">View Details</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <!-- FLOWPACK -->
@@ -5323,11 +5353,9 @@ body.flowtherapy-home #ft-soul-button {
         <ellipse cx="24" cy="11" rx="8" ry="4"/>
       </svg>
       <h3>FlowPack</h3>
-      <p>Wellness, Your Way.</p>
-      <a class="fm-btn" href="#flowpack"
-        data-plan-open="flowpack-explore">
-        View Details <span aria-hidden="true">→</span>
-      </a>
+      <p>Prepaid massage packages</p>
+      <a class="fm-btn" aria-label="FlowPack" href="#flowpack"
+        data-plan-open="flowpack-explore"><span class="fm-way-action">View Details</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <!-- FLOWGIFT -->
@@ -5340,12 +5368,10 @@ body.flowtherapy-home #ft-soul-button {
         <path d="M24 19C5 18 12 2 21 11l3 8c19-1 12-17 3-8l-3 8Z"/>
       </svg>
       <h3>FlowGift</h3>
-      <p>The Gift of Therapeutic Touch.</p>
-      <a class="fm-btn"
+      <p>Massage gift cards</p>
+      <a class="fm-btn" aria-label="FlowGift"
         href="https://app.squareup.com/gift/MLV560DXHSF4H/order"
-        target="_blank" rel="noopener">
-        Buy a Gift Card <span aria-hidden="true">→</span>
-      </a>
+        target="_blank" rel="noopener"><span class="fm-way-action">Buy a Gift Card</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <!-- FLOWCHAIR: MASSAGE CHAIR ICON -->
@@ -5382,13 +5408,11 @@ body.flowtherapy-home #ft-soul-button {
       </svg>
 
       <h3>FlowChair</h3>
-      <p>On-site chair massage for your team.</p>
-      <a class="fm-btn"
+      <p>On-site chair massage for workplaces</p>
+      <a class="fm-btn" aria-label="FlowChair"
         href="./pages/corporate-wellness.html"
         target="_blank"
-        rel="noopener noreferrer">
-        Learn More <span aria-hidden="true">→</span>
-      </a>
+        rel="noopener noreferrer"><span class="fm-way-action">Learn More</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <!-- PRIVATE EVENTS -->
@@ -5402,21 +5426,19 @@ body.flowtherapy-home #ft-soul-button {
         <circle cx="39" cy="17" r="4"/>
         <path d="M14 41V29c0-12 20-12 20 0v12ZM3 36V28c0-7 8-9 12-5m30 13v-8c0-7-8-9-12-5"/>
       </svg>
-      <h3>Private Events</h3>
-      <p>Wellness Wherever You Gather.</p>
-      <a class="fm-btn"
+      <h3>Private Flow Events</h3>
+      <p>Massage for celebrations, retreats, and private gatherings</p>
+      <a class="fm-btn" aria-label="Private Flow Events"
         href="./pages/private-events.html"
         target="_blank"
-        rel="noopener">
-        Get Started <span aria-hidden="true">→</span>
-      </a>
+        rel="noopener"><span class="fm-way-action">Get Started</span> <span aria-hidden="true">→</span></a>
     </article>
 
     <article>
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 7v7m16-7v7M24 34l-6-6a3.5 3.5 0 0 1 6-3 3.5 3.5 0 0 1 6 3Z"/></svg>
       <h3>For the People</h3>
-      <p>Community events across Central Texas.</p>
-      <a class="fm-btn" href="./pages/for-the-people.html">See Events <span aria-hidden="true">→</span></a>
+      <p>Find upcoming FlowChair pop-ups across Central Texas</p>
+      <a class="fm-btn" aria-label="For the People" href="./pages/for-the-people.html"><span class="fm-way-action">See Events</span> <span aria-hidden="true">→</span></a>
     </article>
   </div>
 </section>
@@ -9240,35 +9262,7 @@ body.flowtherapy-home #ft-soul-button {
 })();
 </script>
 
-<script>
-  (() => {
-    const ways = document.querySelector("#ways.fm-ways");
-    if (!ways) return;
 
-    ways.querySelectorAll(".fm-way-grid > article").forEach((card) => {
-      const link = card.querySelector("a.fm-btn");
-      if (!link) return;
-
-      card.style.cursor = "pointer";
-      card.setAttribute("role", "link");
-      card.setAttribute("tabindex", "0");
-
-      card.addEventListener("click", (event) => {
-        if (event.target.closest("a, button")) return;
-        link.click();
-      });
-
-      card.addEventListener("keydown", (event) => {
-        if (event.target !== card) return;
-
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          link.click();
-        }
-      });
-    });
-  })();
-</script>
 
 <studio-mobile-footer id="studio-contact"></studio-mobile-footer>
 </body>
