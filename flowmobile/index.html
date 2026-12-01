@@ -131,9 +131,16 @@ html:has(.policy-dialog[open]){overflow:hidden}
 @media(min-width:900px) and (hover:hover) and (pointer:fine){
   .site-footer .footer-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(2rem,6vw,6rem)}
   .site-footer .footer-copy{width:100%;max-width:42rem;margin-inline:0;text-align:left}
+  .site-footer .footer-copy p{max-width:none;margin-inline:0}
+  .site-footer .footer-copy nav{margin-inline:0;text-align:left}
+  .site-footer .footer-copy nav button:first-child{padding-inline-start:0}
+  #sessions > p{max-width:none}
   .footer-qr{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin:0;color:#f1ce97}
   .footer-qr svg{width:148px;height:148px;display:block}
 }
+.hero p.credentials:has(+ .hero-availability){margin-bottom:.2rem}
+.hero p.hero-availability{margin-top:0}
+@media(min-width:1050px){.hero-heading-second{display:block}}
 </style>
 </head>
 <body>
@@ -142,7 +149,7 @@ html:has(.policy-dialog[open]){overflow:hidden}
 <div class="scene">
 <div class="photo" aria-hidden="true"></div>
 <div class="opening">
-<section class="hero"><p class="tag">FlowMobile &middot; In-Home, Office &amp; Hotel Massage</p><h1>Therapeutic Massage, Wherever You Are.</h1><p>Your licensed FlowTherapist brings therapeutic bodywork from FlowTherapy Massage Co. straight to your home, office, or hotel suite—with Recovery Lab tools included at no extra charge.</p><p class="credentials">Licensed & Insured · Downtown Austin & Surrounding Areas</p><div class="actions"><a class="cta" href="#sessions">View Sessions &amp; Rates</a></div></section>
+<section class="hero"><p class="tag">FlowMobile &middot; In-Home, Office &amp; Hotel Massage</p><h1>Therapeutic Massage, <span class="hero-heading-second">Wherever You Are.</span></h1><p>Your licensed FlowTherapist brings therapeutic bodywork from FlowTherapy Massage Co. straight to your home, office, or hotel suite—with Recovery Lab tools included at no extra charge.</p><p class="credentials">Licensed & Insured · Downtown Austin & Surrounding Areas</p><p class="credentials hero-availability">Evening &amp; weekend appointments available</p><div class="actions"><a class="cta" href="#sessions">View Sessions &amp; Rates</a></div></section>
 <section class="intro"><h2>Leave the drive <em>and the waiting room behind.</em></h2><p>Choose a 45- to 90-minute session. Your licensed FlowTherapist brings a heated table, fresh linens, and prepares your space for comfort—handling all setup and cleanup so you can stay relaxed after your session.</p><p><strong>Complimentary Recovery Lab Tools</strong> &middot; Hot towels, hot stones, glide cupping, and Rapid Flow Release (percussion).</p></section>
 <section class="section" id="sessions"><h2>Choose your session</h2><p>Session rates include travel and mobile setup. Client is responsible for valet or paid garage parking where required.<br>Gratuity Optional.</p>
 <div class="session-grid">
@@ -168,6 +175,7 @@ html:has(.policy-dialog[open]){overflow:hidden}
 <div class="footer-inner"><div class="footer-copy">
   <p class="footer-brand">FlowTherapy Massage Co.</p>
   <p>FlowMobile serves Downtown Austin and surrounding communities. Confirm service at your address during online booking.</p>
+  <p>Evening and weekend appointments are available. Check booking for current times.</p>
   <p>Questions? Call or text <a href="tel:+17373873569">737-387-FLOW</a> or email <a href="mailto:hello@discoverflowtherapy.com">hello@discoverflowtherapy.com</a>.</p>
   <nav aria-label="Policies">
   <button type="button" data-policy="booking">Booking &amp; Cancellation</button>
