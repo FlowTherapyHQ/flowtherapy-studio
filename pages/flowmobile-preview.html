@@ -2,16 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FlowMobile | Private Massage in Downtown Austin</title>
+<title>FlowMobile | Therapeutic Massage in Austin and Central Texas</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f4eb;color:#102a40;font:1rem/1.55 system-ui,sans-serif}
 header,footer{padding:1rem max(5vw,1rem);background:#0b162c;color:#fff7eb}
 header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 header strong{font:1.3rem Georgia,serif}
-header small,.tag{color:#e4c18a}
+header small,.tag,.credentials{color:#e4c18a}
 .scene{display:grid;isolation:isolate;background:#0b162c;color:#fff7eb}
 .photo,.opening{grid-area:1/1}
 .opening,.section{width:min(100%,68rem);margin:auto;padding-inline:clamp(1.35rem,6vw,4rem)}
@@ -47,30 +46,186 @@ a:focus-visible{outline:2px solid #ac7733;outline-offset:4px}
 .section{padding-block:1.8rem}
 }
 @media(prefers-reduced-motion:reduce){.photo{position:relative}}
+.site-footer{text-align:center;padding-block:2rem;border-top:1px solid #e4c18a60}
+.site-footer .footer-brand{font:1.4rem Georgia,serif;color:#e4c18a}
+.site-footer a{color:#e4c18a;overflow-wrap:anywhere}
+.cta{background:transparent;color:#f1ce97;border:1px solid #e4c18a;box-shadow:0 0 18px #e4c18a45;transition:box-shadow .25s ease}
+
+.session-card{transition:border-color .25s ease,box-shadow .25s ease}
+@media(hover:hover){.session-card:hover{border-color:#e4c18a;box-shadow:0 0 24px #e4c18a33,inset 0 0 14px #e4c18a14}}
+.session-card:focus-visible,.session-card:active{border-color:#e4c18a;box-shadow:0 0 24px #e4c18a33,inset 0 0 14px #e4c18a14}
+.hero h1,#sessions h2{text-shadow:0 0 18px #e4c18a20}
+@media(prefers-reduced-motion:reduce){.cta,.session-card{transition:none}}
+.intro h2{
+  max-width:24ch;
+  margin:0 0 .85rem;
+  color:#fff7eb;
+  font:400 clamp(1.9rem,5vw,3rem)/1.12 Georgia,serif;
+  text-wrap:balance;
+  text-shadow:0 0 18px #e4c18a24;
+}
+.recovery-lab{background:#0b162c;color:#fff7eb;text-align:center;padding-block:clamp(2rem,5vw,3rem)}
+.recovery-inner{max-width:34rem;margin-inline:auto}
+.recovery-lab h2{margin:0 0 .5rem;color:#f1ce97;font:400 clamp(1.6rem,4vw,2rem)/1.15 Georgia,serif}
+.recovery-caption{margin:0 0 .8rem}
+.recovery-tools{margin:0;color:#d5c8b9;font-size:.9rem;line-height:1.55;text-wrap:balance}
+.intro,.site-footer{position:relative;border-top:0}
+.intro::before,.site-footer::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#e4c18a44 28%,#f1ce97db 50%,#e4c18a44 72%,transparent);
+}
+.intro::after,.site-footer::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  width:78px;
+  height:15px;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,#f1ce9790 0%,#e4c18a45 34%,transparent 74%);
+  pointer-events:none;
+}
+.recovery-lab h2,.site-footer .footer-brand{text-shadow:0 0 9px #e4c18a66,0 0 22px #e4c18a40}
+.intro h2{max-width:28ch;margin-bottom:1rem;text-shadow:0 2px 12px #081223b3}
+.intro h2 em{display:block;margin-top:.14em;color:#f1ce97;font-weight:400;font-size:.88em;line-height:1.16}
+.cta{box-shadow:0 0 16px #e4c18a2e}
+.cta:focus-visible,.cta:active{box-shadow:0 0 24px #e4c18a66}
+@media(hover:hover){.cta:hover{box-shadow:0 0 24px #e4c18a66}}
+@media(hover:none){.cta:hover:not(:active):not(:focus-visible){box-shadow:0 0 16px #e4c18a2e}}
+.session-card{transition:border-color .25s ease,box-shadow .25s ease,transform .14s ease-out}
+.session-card:active{
+  transform:perspective(700px) translateY(2px) rotateX(2deg) scale(.988);
+  box-shadow:inset 0 3px 10px #050b18aa,0 0 14px #e4c18a33;
+}
+@media(prefers-reduced-motion:reduce){
+  .session-card{transition:none}
+  .session-card:active{transform:none}
+}
+.session-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.session-heading h3{min-width:0}
+.session-number{flex:none;color:#e4c18abf;font:italic 1.35rem/1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.policy-dialog button{color:#fff7eb;background:#182841;border:1px solid #e4c18a80;border-radius:.35rem;padding:.5rem;font:inherit}
+.site-footer [data-policy]{color:#f1ce97;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:.5rem .2rem}
+html:has(.policy-dialog[open]){overflow:hidden}
+.policy-dialog{position:fixed;width:min(90vw,36rem);max-height:80dvh;padding:0;border:1px solid #e4c18a80;border-radius:.8rem;background:#101e34;color:#fff7eb;box-shadow:0 0 30px #0009}
+.policy-dialog::backdrop{background:#050911a8}
+.policy-dialog[data-layout="bottom"]{inset:auto 0 0;margin:0 auto;width:min(100%,42rem);max-width:100%;border-radius:1rem 1rem 0 0;animation:policy-bottom .22s ease-out}
+.policy-panel{display:flex;flex-direction:column;max-height:inherit}
+.policy-panel header{gap:1rem;padding:.9rem 1rem;border-bottom:1px solid #e4c18a50}
+.policy-panel header h2{font:1.35rem Georgia,serif;color:#f1ce97;margin:0}
+.policy-panel header button{min-width:44px;min-height:44px;cursor:pointer}
+.policy-body{overflow:auto;overscroll-behavior:contain;padding:.25rem 1rem 1rem;line-height:1.55}
+.policy-body section{padding:0}
+.policy-body h2,.policy-body h3{color:#f1ce97;font:1.13rem Georgia,serif}
+.policy-body a{color:#f1ce97}
+@keyframes policy-bottom{from{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.policy-dialog[data-layout]{animation:none}}
 </style>
 </head>
 <body>
-<header><strong>FlowTherapy</strong><small>Design preview</small></header>
+<header><strong>FlowTherapy Massage Co.</strong></header>
 <main>
 <div class="scene">
-<div class="photo"/ aria-hidden="true"></div>
+<div class="photo" aria-hidden="true"></div>
 <div class="opening">
-<section class="hero"><p class="tag">FlowMobile</p><h1>Therapeutic Massage in Central TX</h1><p>Therapeutic table massage in the privacy of your downtown residence or hotel suite.</p><div class="actions"><a class="cta" href="https://flowtherapy.noterro.com/service-category/62252/FlowMobile-Therapeutic-Massage-Wherever-You-Are.">Book Your Massage →</a><a class="menu-link" href="#sessions">View Sessions &amp; Rates</a></div></section>
-<section class="intro"><h2>A massage table, brought to you</h2><p>Book a 45- to 90-minute session. Your FlowTherapist brings the table and fresh linens, sets up in your space, and takes care of packing up. If your building has guest access instructions, share them before your appointment.</p></section>
-<section class="section" id="sessions"><h2>Choose your session</h2><p>New clients book online through Noterro.</p>
+<section class="hero"><p class="tag">FlowMobile &middot; In-Home, Office &amp; Hotel Massage</p><h1>Therapeutic Massage, Wherever You Are.</h1><p>Your licensed FlowTherapist brings therapeutic bodywork from FlowTherapy Massage Co. straight to your home, office, or hotel suite—with Recovery Lab tools included at no extra charge.</p><p class="credentials">Licensed & Insured · Downtown Austin & Surrounding Areas</p><div class="actions"><a class="cta" href="#sessions">View Sessions &amp; Rates</a></div></section>
+<section class="intro"><h2>Leave the drive <em>and the waiting room behind.</em></h2><p>Choose a 45- to 90-minute session. Your licensed FlowTherapist brings a heated table, fresh linens, and prepares your space for comfort—handling all setup and cleanup so you can stay relaxed after your session.</p><p><strong>Complimentary Recovery Lab Tools</strong> &middot; Hot towels, hot stones, glide cupping, and Rapid Flow Release (percussion).</p></section>
+<section class="section" id="sessions"><h2>Choose your session</h2><p>Session rates include travel and mobile setup. Client is responsible for valet or paid garage parking where required.<br>Gratuity Optional.</p>
 <div class="session-grid">
-<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324193/Focused-Flow-45-min.-45-min"><h3>Focused Flow</h3><p class="session-meta">45 minutes · $135</p><p>Focused bodywork for your upper or lower body.</p><span class="session-action">Book 45 minutes <span aria-hidden="true">→</span></span></a>
-<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324561/Signature-Flow-60-min"><h3>Signature Flow</h3><p class="session-meta">60 minutes · $170</p><p>Full-body massage with focused work on one or two areas.</p><span class="session-action">Book 60 minutes <span aria-hidden="true">→</span></span></a>
-<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324194/Signature-Flow-75-min"><h3>Signature Flow</h3><p class="session-meta">75 minutes · $195</p><p>Full-body massage with extra time for areas that need attention.</p><span class="session-action">Book 75 minutes <span aria-hidden="true">→</span></span></a>
-<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324196/Signature-Flow-90-min"><h3>Signature Flow</h3><p class="session-meta">90 minutes · $220</p><p>Extended full-body massage with time for more focused work.</p><span class="session-action">Book 90 minutes <span aria-hidden="true">→</span></span></a>
-<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324198/DreamFlow-75-min"><h3>DreamFlow</h3><p class="session-meta">75 minutes · Sleep massage · $195</p><p>Slow, rhythmic massage for an evening wind-down.</p><span class="session-action">Book 75 minutes <span aria-hidden="true">→</span></span></a>
-<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/326615/Motherhood-Flow-75-min"><h3>Motherhood Flow</h3><p class="session-meta">75 minutes · Perinatal · $205</p><p>Therapeutic massage for pregnancy and postpartum comfort.</p><span class="session-action">Book 75 minutes <span aria-hidden="true">→</span></span></a>
+<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324193/Focused-Flow-45-min.-45-min"><div class="session-heading"><h3>Focused Flow</h3><span class="session-number" aria-hidden="true">01</span></div><p class="session-meta">45 minutes · $135</p><p>Targeted relief for your upper or lower body, including assisted stretching.</p><span class="session-action">Book 45 minutes <span aria-hidden="true">→</span></span></a>
+<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324561/Signature-Flow-60-min"><div class="session-heading"><h3>Signature Flow &middot; Essential</h3><span class="session-number" aria-hidden="true">02</span></div><p class="session-meta">60 minutes · $170</p><p>A full-body massage with focused attention on one or two areas of tension.</p><span class="session-action">Book 60 minutes <span aria-hidden="true">→</span></span></a>
+<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324194/Signature-Flow-75-min"><div class="session-heading"><h3>Signature Flow &middot; Extended</h3><span class="session-number" aria-hidden="true">03</span></div><p class="session-meta">75 minutes · $195</p><p>Full-body flow with extra breathing room to linger on stubborn spots.</p><span class="session-action">Book 75 minutes <span aria-hidden="true">→</span></span></a>
+<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324196/Signature-Flow-90-min"><div class="session-heading"><h3>Signature Flow &middot; Reserve</h3><span class="session-number" aria-hidden="true">04</span></div><p class="session-meta">90 minutes · $220</p><p>Unhurried, full-body care with plenty of time for your nervous system to downshift.</p><span class="session-action">Book 90 minutes <span aria-hidden="true">→</span></span></a>
+<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/324198/DreamFlow-75-min"><div class="session-heading"><h3>DreamFlow</h3><span class="session-number" aria-hidden="true">05</span></div><p class="session-meta">75 minutes · Sleep massage · $195</p><p>Slow, rhythmic bodywork designed to quiet a busy mind and prepare you for deep, restorative sleep.</p><span class="session-action">Book 75 minutes <span aria-hidden="true">→</span></span></a>
+<a class="session-card" href="https://flowtherapy.noterro.com/book-online/service/326615/Motherhood-Flow-75-min"><div class="session-heading"><h3>Motherhood Flow</h3><span class="session-number" aria-hidden="true">06</span></div><p class="session-meta">75 minutes · Perinatal · $205</p><p>Nurturing prenatal and postpartum bodywork with supportive positioning tailored to your comfort.</p><span class="session-action">Book 75 minutes <span aria-hidden="true">→</span></span></a>
 </div>
 </section>
 </div>
 </div>
-<section class="section details"><h2>Recovery Lab</h2><p>Hot towels, hot stones, glide cupping, and percussion are available at no extra charge. Your FlowTherapist can help you choose what fits your session.</p></section>
+<section class="section recovery-lab" id="recovery-lab" aria-labelledby="recovery-title">
+  <div class="recovery-inner">
+    <h2 id="recovery-title">Recovery Lab</h2>
+    <p class="recovery-caption">Available at no extra charge with your session.</p>
+    <p class="recovery-tools">Hot towels &middot; Hot stones &middot; Glide cupping &middot; Rapid Flow Release (percussion)</p>
+  </div>
+</section>
 </main>
-<footer>FlowTherapy Massage Co.</footer>
+<footer class="site-footer">
+  <p class="footer-brand">FlowTherapy Massage Co.</p>
+  <p>FlowMobile serves Downtown Austin and surrounding communities. Confirm service at your address during online booking.</p>
+  <p>Questions? Call or text <a href="tel:+17373873569">737-387-FLOW</a> or email <a href="mailto:hello@discoverflowtherapy.com">hello@discoverflowtherapy.com</a>.</p>
+  <nav aria-label="Policies">
+  <button type="button" data-policy="booking">Booking &amp; Cancellation</button>
+  <span aria-hidden="true">&middot;</span>
+  <button type="button" data-policy="privacy">FlowTherapy Privacy Notice</button>
+</nav>
+  <p><small>Texas Massage Therapist License #MT137747</small></p>
+</footer>
+<dialog class="policy-dialog" data-layout="bottom" aria-labelledby="panel-title">
+  <div class="policy-panel">
+    <header><h2 id="panel-title"></h2><form method="dialog"><button autofocus aria-label="Close policy">&times;</button></form></header>
+    <div class="policy-body"></div>
+  </div>
+</dialog>
+<template id="booking-policy"><section><h2>Booking &amp; payment</h2><p>Appointments are booked through Noterro. FlowMobile appointments are paid in full at booking.</p></section>
+<section><h2>Cancellations &amp; no-shows</h2><p>For FlowMobile, cancel or reschedule at least 24 hours before your appointment for a full refund or free rescheduling. FlowMobile cancellations within 24 hours are nonrefundable. Contact FlowTherapy as soon as you know you cannot attend.</p></section>
+<section><h2>Arrival &amp; appointment time</h2><p>Please arrive on time and complete your intake forms before your appointment. Late arrivals may shorten your session so the next appointment can begin on time. Your appointment will end at its scheduled time.</p></section>
+<section><h2>Illness &amp; rescheduling</h2><p>Please contact FlowTherapy promptly if you are experiencing a contagious illness or symptoms that could affect a safe session. Please do not attend while contagious. Late-cancellation exceptions for illness may be considered individually.</p></section>
+<section><h2>Comfort, consent &amp; professional boundaries</h2><p>Your comfort and consent guide each session. You may decline a technique, request changes, or stop treatment at any time. All services are professional and therapeutic. Sexual requests, harassment, and inappropriate behavior are not accepted.</p></section>
+<section><h2>Payment &amp; VA Community Care</h2><p>FlowTherapy currently offers private-pay services. VA Community Care participation is pending certification; VA-covered appointments are not yet available. Please do not assume VA coverage until participation and your required authorization have been confirmed. Other insurance is not accepted at this time.</p></section>
+</template>
+<template id="privacy-policy"><p>
+      At FlowTherapy Massage Co., your trust matters. We respect your privacy
+      and are committed to handling your personal information responsibly.
+    </p>
+
+    <h3>Information You Share</h3>
+    <p>
+      Information you provide through our website, booking platform, and
+      client forms is used to respond to inquiries, coordinate services,
+      support your appointments, and operate our practice.
+    </p>
+
+    <h3>Confidentiality</h3>
+    <p>
+      We take reasonable steps to protect the information entrusted to us.
+      Access to personal information is limited to appropriate purposes.
+      Information may be shared with service providers when necessary to
+      deliver requested services or when required or permitted by law.
+    </p>
+
+    <h3>Health Information</h3>
+    <p>
+      Please do not submit confidential medical records or sensitive health
+      information through general website inquiries. Use the appropriate
+      client intake process for information needed for your care.
+    </p>
+
+    <h3>Questions About Privacy?</h3>
+    <p>
+      We're happy to help. Contact us at
+      <a href="mailto:hello@discoverflowtherapy.com">
+        hello@discoverflowtherapy.com
+      </a>
+      with any questions.
+    </p>
+  </template>
+<script>
+const dialog = document.querySelector('.policy-dialog');
+const body = dialog.querySelector('.policy-body');
+const title = dialog.querySelector('#panel-title');
+document.querySelectorAll('[data-policy]').forEach(button => {
+  button.addEventListener('click', () => {
+    const key = button.dataset.policy;
+    title.textContent = key === 'booking' ? 'Booking & Cancellation' : 'Your Privacy Matters';
+    body.replaceChildren(document.querySelector('#' + key + '-policy').content.cloneNode(true));
+    dialog.showModal();
+    body.scrollTop = 0;
+  });
+});
+</script>
 </body>
 </html>
