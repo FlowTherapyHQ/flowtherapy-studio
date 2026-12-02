@@ -728,6 +728,33 @@
             font-size: .9rem;
         }
 
+        .hero .cta {
+            background: linear-gradient(115deg, #e9c387, #f4daac 48%, #d7aa67);
+            border-color: #f2d29b;
+            color: #101827;
+            box-shadow: 0 3px 16px #03071280, inset 0 1px #fff3d780;
+        }
+
+        .hero .cta:hover,
+        .hero .cta:focus-visible {
+            box-shadow: 0 0 18px #dfb57655, inset 0 1px #fff3d780;
+        }
+
+        #sessions > h2::after {
+            content: "";
+            display: block;
+            width: 4.25rem;
+            height: 1px;
+            margin-top: .65rem;
+            background: linear-gradient(90deg, #e9c387, #d7aa6726);
+        }
+
+        .session-price {
+            color: #f2cf92;
+            font: 1.23em Georgia, serif;
+            white-space: nowrap;
+        }
+
     </style>
 </head>
 
@@ -772,7 +799,7 @@
                             <div class="session-heading">
                                 <h3>Focused Flow</h3><span class="session-number" aria-hidden="true">01</span>
                             </div>
-                            <p class="session-meta">45 minutes · $135</p>
+                            <p class="session-meta">45 minutes · <span class="session-price">$135</span></p>
                             <p>Targeted relief for your upper or lower body, including assisted stretching.</p><span
                                 class="session-action">Book 45 minutes <span aria-hidden="true">→</span></span>
                         </a>
@@ -782,7 +809,7 @@
                                 <h3>Signature Flow &middot; Essential</h3><span class="session-number"
                                     aria-hidden="true">02</span>
                             </div>
-                            <p class="session-meta">60 minutes · $170</p>
+                            <p class="session-meta">60 minutes · <span class="session-price">$170</span></p>
                             <p>A full-body massage with focused attention on one or two areas of tension.</p><span
                                 class="session-action">Book 60 minutes <span aria-hidden="true">→</span></span>
                         </a>
@@ -792,7 +819,7 @@
                                 <h3>Signature Flow &middot; Extended</h3><span class="session-number"
                                     aria-hidden="true">03</span>
                             </div>
-                            <p class="session-meta">75 minutes · $195</p>
+                            <p class="session-meta">75 minutes · <span class="session-price">$195</span></p>
                             <p>Full-body flow with extra breathing room to linger on stubborn spots.</p><span
                                 class="session-action">Book 75 minutes <span aria-hidden="true">→</span></span>
                         </a>
@@ -802,7 +829,7 @@
                                 <h3>Signature Flow &middot; Reserve</h3><span class="session-number"
                                     aria-hidden="true">04</span>
                             </div>
-                            <p class="session-meta">90 minutes · $220</p>
+                            <p class="session-meta">90 minutes · <span class="session-price">$220</span></p>
                             <p>Unhurried, full-body care with plenty of time for your nervous system to downshift.</p>
                             <span class="session-action">Book 90 minutes <span aria-hidden="true">→</span></span>
                         </a>
@@ -811,7 +838,7 @@
                             <div class="session-heading">
                                 <h3>DreamFlow</h3><span class="session-number" aria-hidden="true">05</span>
                             </div>
-                            <p class="session-meta">75 minutes · Sleep massage · $195</p>
+                            <p class="session-meta">75 minutes · Sleep massage · <span class="session-price">$195</span></p>
                             <p>Slow, rhythmic bodywork designed to quiet a busy mind and prepare you for deep,
                                 restorative sleep.</p><span class="session-action">Book 75 minutes <span
                                     aria-hidden="true">→</span></span>
@@ -821,7 +848,7 @@
                             <div class="session-heading">
                                 <h3>Motherhood Flow</h3><span class="session-number" aria-hidden="true">06</span>
                             </div>
-                            <p class="session-meta">75 minutes · Perinatal · $205</p>
+                            <p class="session-meta">75 minutes · Perinatal · <span class="session-price">$205</span></p>
                             <p>Nurturing prenatal and postpartum bodywork with supportive positioning tailored to your
                                 comfort.</p><span class="session-action">Book 75 minutes <span
                                     aria-hidden="true">→</span></span>
