@@ -194,16 +194,24 @@
             border-top: 1px solid #d9c6a4
         }
 
-        @media(max-width:640px) {
-            .photo {
-                position: sticky;
-                top: 0;
-                align-self: start;
-                z-index: -1;
-                height: 100svh;
-                background: linear-gradient(90deg, #0b162ca6, #0b162c66), url(./hero-hydrangeas.webp) right center/cover no-repeat
-            }
+        .photo {
+            position: sticky;
+            top: 0;
+            align-self: start;
+            z-index: -1;
+            height: 100svh;
+            background: linear-gradient(90deg, #0b162ca6, #0b162c66), url(./hero-hydrangeas.webp) right center/cover no-repeat
+        }
 
+        @media (width > 640px) {
+            .photo {
+                width: max(56.3svh, 40%);
+                justify-self: end;
+                background: linear-gradient(90deg, #0b162c, #0b162c66 62%), url(./hero-hydrangeas.webp) right top/cover no-repeat
+            }
+        }
+
+        @media(max-width:640px) {
             .hero {
                 min-height: min(68svh, 34rem);
                 display: flex;
