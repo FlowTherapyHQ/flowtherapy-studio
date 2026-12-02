@@ -207,6 +207,7 @@
             body {
                 position: relative;
                 isolation: isolate;
+                --artwork-width: min(58vw, 76svh);
                 background: linear-gradient(125deg, #0c1324 15%, #15172b 70%, #101322);
             }
 
@@ -216,7 +217,6 @@
                 inset: 0;
                 z-index: -1;
                 pointer-events: none;
-                --artwork-width: min(58vw, 76svh);
                 background: url(./hero-hydrangeas.webp) right center / var(--artwork-width) 100% no-repeat;
                 mask: linear-gradient(90deg, transparent, #000 56%) right / var(--artwork-width) 100% no-repeat;
                 opacity: .66;
@@ -755,14 +755,118 @@
             white-space: nowrap;
         }
 
+        .glint-definitions {
+            position: absolute;
+        }
+
+        .flower-glints {
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .mobile-glints {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: .86;
+        }
+
+        .desktop-glints {
+            display: none;
+        }
+
+        .diamond-glint {
+            opacity: var(--glint-low);
+            animation: diamond-light var(--glint-period) var(--glint-delay) ease-in-out infinite;
+        }
+
+        @keyframes diamond-light {
+            0%, 100% { opacity: var(--glint-low); }
+            27% { opacity: var(--glint-high); }
+            54% { opacity: var(--glint-low); }
+            76% { opacity: var(--glint-mid); }
+        }
+
+        @media (width > 640px) {
+            .desktop-glints {
+                display: block;
+                position: fixed;
+                z-index: -1;
+                top: 0;
+                right: 0;
+                width: var(--artwork-width);
+                height: 100svh;
+                opacity: 1;
+                mask-image: linear-gradient(90deg, transparent, #000 56%);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .desktop-glints { position: absolute; }
+            .diamond-glint { animation: none; opacity: .42; }
+        }
+
     </style>
 </head>
 
 <body>
+    <svg class="glint-definitions" width="0" height="0" aria-hidden="true">
+        <defs>
+            <radialGradient id="diamond-halo">
+                <stop stop-color="#fff2d9" stop-opacity=".92"/>
+                <stop offset=".3" stop-color="#edcb95" stop-opacity=".44"/>
+                <stop offset="1" stop-color="#edcb95" stop-opacity="0"/>
+            </radialGradient>
+            <g id="diamond-glint">
+                <circle r="15" fill="url(#diamond-halo)"/>
+                <ellipse rx="4.2" ry="1.55" transform="rotate(-28)" fill="#fff0d4"/><circle r="1.55" fill="#fff8e7"/>
+            </g>
+        </defs>
+        <g id="hydrangea-glints" fill="#ffe4b5">
+            <use href="#diamond-glint" x="788" y="74" class="diamond-glint" style="--glint-period: 23s; --glint-delay: -2s; --glint-low: .12; --glint-high: 0.78; --glint-mid: .27"/>
+            <circle cx="850" cy="60" r="1.45" opacity="0.27"/>
+            <circle cx="919" cy="78" r="1.75" opacity="0.34"/>
+            <circle cx="854" cy="125" r="1.15" opacity="0.22"/>
+            <circle cx="898" cy="114" r="1.45" opacity="0.18"/>
+            <circle cx="747" cy="208" r="1.75" opacity="0.27"/>
+            <use href="#diamond-glint" x="800" y="198" class="diamond-glint" style="--glint-period: 29s; --glint-delay: -12s; --glint-low: .10; --glint-high: 0.70; --glint-mid: .22"/>
+            <circle cx="907" cy="212" r="1.45" opacity="0.22"/>
+            <circle cx="815" cy="286" r="1.75" opacity="0.18"/>
+            <circle cx="675" cy="271" r="1.15" opacity="0.18"/>
+            <circle cx="573" cy="294" r="1.45" opacity="0.27"/>
+            <use href="#diamond-glint" x="628" y="354" class="diamond-glint" style="--glint-period: 19s; --glint-delay: -5s; --glint-low: .16; --glint-high: 0.98; --glint-mid: .31"/>
+            <circle cx="571" cy="381" r="1.15" opacity="0.22"/>
+            <circle cx="666" cy="407" r="1.45" opacity="0.18"/>
+            <circle cx="620" cy="448" r="1.75" opacity="0.27"/>
+            <circle cx="797" cy="469" r="1.15" opacity="0.18"/>
+            <use href="#diamond-glint" x="883" y="459" class="diamond-glint" style="--glint-period: 31s; --glint-delay: -18s; --glint-low: .11; --glint-high: 0.79; --glint-mid: .24"/>
+            <circle cx="809" cy="547" r="1.75" opacity="0.34"/>
+            <circle cx="866" cy="573" r="1.15" opacity="0.22"/>
+            <circle cx="808" cy="598" r="1.45" opacity="0.18"/>
+            <use href="#diamond-glint" x="743" y="601" class="diamond-glint" style="--glint-period: 25s; --glint-delay: -11s; --glint-low: .14; --glint-high: 0.86; --glint-mid: .28"/>
+            <circle cx="855" cy="645" r="1.15" opacity="0.34"/>
+            <circle cx="698" cy="680" r="1.15" opacity="0.18"/>
+            <circle cx="603" cy="707" r="1.45" opacity="0.27"/>
+            <use href="#diamond-glint" x="652" y="718" class="diamond-glint" style="--glint-period: 27s; --glint-delay: -17s; --glint-low: .17; --glint-high: 0.91; --glint-mid: .32"/>
+            <circle cx="705" cy="735" r="1.15" opacity="0.22"/>
+            <circle cx="606" cy="764" r="1.45" opacity="0.18"/>
+            <circle cx="659" cy="787" r="1.75" opacity="0.27"/>
+            <circle cx="916" cy="811" r="1.15" opacity="0.34"/>
+            <circle cx="913" cy="859" r="1.45" opacity="0.22"/>
+        </g>
+    </svg>
+    <svg class="flower-glints desktop-glints" viewBox="0 0 941 1672" preserveAspectRatio="none" aria-hidden="true">
+        <use href="#hydrangea-glints"/>
+    </svg>
     <header><strong>FlowTherapy Massage Co.</strong></header>
     <main>
         <div class="scene">
-            <div class="photo" aria-hidden="true"></div>
+            <div class="photo" aria-hidden="true">
+                <svg class="flower-glints mobile-glints" viewBox="0 0 941 1672" preserveAspectRatio="xMaxYMid slice">
+                    <use href="#hydrangea-glints"/>
+                </svg>
+            </div>
             <div class="opening">
                 <section class="hero">
                     <p class="tag">FlowMobile &middot; In-Home, Office &amp; Hotel Massage</p>
