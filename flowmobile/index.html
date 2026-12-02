@@ -205,9 +205,22 @@
 
         @media (width > 640px) {
             .photo {
-                width: max(56.3svh, 40%);
-                justify-self: end;
-                background: linear-gradient(90deg, #0b162c, #0b162c66 62%), url(./hero-hydrangeas.webp) right top/cover no-repeat
+                background:
+                    radial-gradient(ellipse at 70% 10%, #4b4c83 0%, transparent 53%),
+                    radial-gradient(ellipse at 12% 75%, #223b61 0%, transparent 68%),
+                    linear-gradient(155deg, #0b1427 8%, #162544 57%, #0a1223 100%);
+            }
+
+            .photo::before {
+                content: "";
+                position: absolute;
+                inset: 0 0 0 auto;
+                width: max(56.3svh, 55%);
+                background:
+                    radial-gradient(ellipse at 73% 78%, #c98b4933, transparent 48%),
+                    linear-gradient(180deg, #111b3633 50%, #0a13275c),
+                    url(./hero-hydrangeas.webp) right 17% / cover no-repeat;
+                mask-image: linear-gradient(90deg, transparent, #000 72%);
             }
         }
 
@@ -676,6 +689,46 @@
                 font-size: clamp(1.05rem, 5.6vw, 1.65rem);
             }
         }
+        .payment-strip {
+            padding: 1.2rem max(5vw, 1rem);
+            text-align: center;
+            background: linear-gradient(100deg, #101c32, #21304b 54%, #111c32);
+            color: #fff7eb;
+            border-block-start: 1px solid #b991576e;
+        }
+
+        .payment-strip h2 {
+            margin: 0 0 .65rem;
+            color: #e4c18a;
+            font-size: .72rem;
+            font-family: inherit;
+            font-weight: 600;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+        }
+
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: .45rem .65rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .payment-methods li {
+            padding: .24rem .75rem;
+            border: 1px solid #e4c18a59;
+            border-radius: .25rem;
+        }
+
+        .payment-strip p {
+            margin: .65rem auto 0;
+            font-size: .85rem;
+            color: #e4d9cc;
+        }
+
     </style>
 </head>
 
@@ -786,6 +839,15 @@
                     Release (percussion)</p>
             </div>
         </section>
+    <section class="payment-strip" aria-labelledby="payment-title">
+        <h2 id="payment-title">Payment methods</h2>
+        <ul class="payment-methods" role="list">
+            <li>Cash</li>
+            <li>Credit &amp; debit cards</li>
+            <li>Venmo</li>
+        </ul>
+        <p>Full payment is due at booking. Contact us before booking to pay by cash or Venmo.</p>
+    </section>
     </main>
     <footer class="site-footer">
         <div class="footer-inner">
