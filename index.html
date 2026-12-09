@@ -4520,65 +4520,6 @@ body.flowtherapy-home #ft-soul-button {
           font-size: clamp(2.4rem, 9vw, 3.85rem);
         }
 
-        .fm-home > studio-mobile-header header {
-          flex-wrap: wrap;
-          row-gap: 0;
-        }
-
-        .fm-home > studio-mobile-header #sm-nav:not([hidden]) {
-          position: static;
-          flex: 0 0 100%;
-          box-sizing: border-box;
-          gap: 0;
-          padding: 0 .65rem;
-          border-block: 1px solid #d3bb95;
-          background: #faf5ec;
-          color: #102b46;
-        }
-
-        .fm-home > studio-mobile-header #sm-nav a {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: .75rem;
-          min-height: 44px;
-          box-sizing: border-box;
-          padding: .4rem .35rem;
-          color: inherit;
-          font-size: 1rem;
-          font-weight: 500;
-          text-decoration: none;
-        }
-
-        .fm-home > studio-mobile-header #sm-nav a + a {
-          border-top: 1px solid rgb(16 43 70 / 14%);
-        }
-
-        .fm-home > studio-mobile-header #sm-nav a::after {
-          content: "";
-          flex: 0 0 .42rem;
-          height: .42rem;
-          margin-right: .2rem;
-          border-top: 1px solid #8b531b;
-          border-right: 1px solid #8b531b;
-          transform: rotate(45deg);
-        }
-
-        .fm-home > studio-mobile-header #sm-nav a:is(:hover, :focus-visible) {
-          color: #8b531b;
-        }
-
-        .fm-home > studio-mobile-header #sm-nav a:focus-visible {
-          outline: 2px solid #8b531b;
-          outline-offset: -2px;
-          border-radius: 4px;
-        }
-
-        .fm-home > studio-mobile-header .sm-menu[aria-expanded="true"] {
-          border-color: #102b46;
-          background: #102b46;
-          color: #faf5ec;
-        }
       }
 
       #flowhub .fm-resource-grid > .fm-resource-feature { padding: 0; }
@@ -5111,7 +5052,7 @@ body.flowtherapy-home #ft-soul-button {
 </style>
 </head>
   <body class="flowtherapy-home fm-home">
-<studio-mobile-header></studio-mobile-header>
+<studio-mobile-header class="sm-in-page"></studio-mobile-header>
     <a class="fm-skip" href="#fm-main">Skip to content</a>
     <header class="fm-header">
       <a class="fm-brand" href="#top" aria-label="FlowTherapy Massage Co. home"
