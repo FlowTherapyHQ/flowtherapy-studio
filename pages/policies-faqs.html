@@ -23,6 +23,7 @@
     />
     <link href="../assets/css/style.css?v=5" rel="stylesheet" />
     <link href="../assets/css/making-flow.css" rel="stylesheet" />
+    <link href="../assets/css/policy-footer.css" rel="stylesheet" />
       <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -447,239 +448,12 @@
           }
         }
 
-        /* =========================================
-   POLICIES & FAQS — FOOTER
-   ========================================= */
-
-        #policies-footer.fm-footer {
-          position: relative;
-          box-sizing: border-box;
-          width: 100%;
-          padding: 34px clamp(20px, 4vw, 48px) 20px;
-          background: transparent;
-          color: #06283e;
-          font-family: "DM Sans", Arial, sans-serif;
-        }
-
-        #policies-footer .fm-footer-grid {
-          display: grid;
-          grid-template-columns: 1.2fr 0.8fr 1.3fr 0.8fr;
-          gap: 24px;
-          max-width: 1400px;
-          margin: 0 auto;
-        }
-
-        #policies-footer .fm-footer-grid > div {
-          min-width: 0;
-        }
-
-        #policies-footer .fm-footer-grid > div + div {
-          border-left: 1px solid #d6d4cd;
-          padding-left: 22px;
-        }
-
-        /* Brand and logo */
-
-        #policies-footer .fm-footer-brand {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-        }
-
-        #policies-footer .fm-footer-brand img {
-          display: block;
-          width: 190px;
-          max-width: 100%;
-          height: 76px;
-          object-fit: contain;
-          object-position: center;
-          margin: 0 auto 12px;
-        }
-
-        /* Premium FlowTherapy brand typography */
-
-        #policies-footer .fm-footer-brand p {
-          margin: 5px 0;
-          color: #06283e;
-          font-family: "Cormorant Garamond", Georgia, serif;
-          font-size: 40px;
-          font-weight: 600;
-          line-height: 1.35;
-          letter-spacing: 0.2px;
-        }
-
-        #policies-footer .fm-footer-brand p:last-child {
-          margin-top: 8px;
-          font-family: "Cormorant Garamond", Georgia, serif;
-          font-size: 21px;
-          font-weight: 500;
-          font-style: italic;
-          line-height: 1.5;
-          letter-spacing: 0.15px;
-        }
-
-        /* Column headings */
-
-        #policies-footer .fm-footer-grid h3 {
-          margin: 0 0 12px;
-          color: #06283e;
-          font-family: "DM Sans", Arial, sans-serif;
-          font-size: 13px;
-          font-weight: 700;
-        }
-
-        /* Links and contact information */
-
-        #policies-footer .fm-footer-grid a {
-          display: block;
-          margin: 0 0 9px;
-          color: #06283e;
-          font-family: "DM Sans", Arial, sans-serif;
-          font-size: 12px;
-          line-height: 1.65;
-          text-decoration: none;
-          overflow-wrap: anywhere;
-        }
-
-        #policies-footer .fm-footer-grid a:hover {
-          color: #087da8;
-          text-decoration: underline;
-          text-underline-offset: 3px;
-        }
-
-        #policies-footer .fm-footer-grid p {
-          margin: 0 0 9px;
-          color: #06283e;
-          font-family: "DM Sans", Arial, sans-serif;
-          font-size: 12px;
-          line-height: 1.65;
-          overflow-wrap: anywhere;
-        }
-
-        /* Copyright and Book Now */
-
-        #policies-footer .fm-footer-bottom {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 20px;
-          max-width: 1400px;
-          margin: 22px auto 0;
-          padding-top: 16px;
-          border-top: 1px solid #d6d4cd;
-        }
-
-        #policies-footer .fm-footer-bottom p {
-          margin: 0;
-          color: #06283e;
-          font-family: "DM Sans", Arial, sans-serif;
-          font-size: 11px;
-          line-height: 1.7;
-        }
-
-        #policies-footer .fm-footer-bottom .fm-btn {
-          display: inline-flex;
-          flex: 0 0 auto;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          min-height: 42px;
-          padding: 11px 22px;
-          border: 0;
-          border-radius: 999px;
-          background: #0798cf;
-          color: #fff;
-          font-family: "DM Sans", Arial, sans-serif;
-          font-size: 12px;
-          font-weight: 600;
-          text-decoration: none;
-        }
-
-        #policies-footer .fm-footer-bottom .fm-btn:hover {
-          background: #087da8;
-        }
-
-
         @media (min-width: 761px) and (max-width: 980px) {
           .faq-category-nav {
             grid-template-columns: repeat(3, minmax(0, 1fr));
           }
-
-          #policies-footer .fm-footer-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 26px 22px;
-          }
-
-          #policies-footer .fm-footer-grid > div + div {
-            border-left: 0;
-            padding-left: 0;
-          }
         }
 
-        /* Tablet and mobile */
-
-        @media (max-width: 760px) {
-          #policies-footer.fm-footer {
-            padding: 30px 22px 18px;
-          }
-
-          #policies-footer .fm-footer-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 24px 18px;
-          }
-
-          #policies-footer .fm-footer-grid > div + div {
-            border-left: 0;
-            padding-left: 0;
-          }
-
-          #policies-footer .fm-footer-brand {
-            grid-column: 1 / -1;
-            text-align: center;
-          }
-
-          #policies-footer .fm-footer-grid > div:nth-child(2) {
-            grid-column: 1;
-          }
-
-          #policies-footer .fm-footer-grid > div:nth-child(3) {
-            grid-column: 2;
-            grid-row: 2;
-          }
-
-          #policies-footer .fm-footer-grid > div:nth-child(4) {
-            grid-column: 1 / -1;
-            grid-row: 3;
-          }
-
-          #policies-footer .fm-footer-bottom {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-          }
-
-          #policies-footer .fm-footer-bottom p {
-            max-width: 65%;
-          }
-        }
-
-        @media (max-width: 420px) {
-          #policies-footer .fm-footer-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px 14px;
-          }
-
-          #policies-footer .fm-footer-bottom {
-            align-items: flex-start;
-            flex-direction: column;
-          }
-
-          #policies-footer .fm-footer-bottom p {
-            max-width: 100%;
-          }
-        }
         /* =========================================
    FLOWTHERAPY PREMIUM — FAQ HERO
    ========================================= */
@@ -1280,7 +1054,7 @@
               </p>
               <p>
                 For information about the handling of personal information,
-                review the privacy information provided by FlowTherapy.
+                review our <a href="./privacy-policy.html">Online Privacy Policy</a>.
               </p>
             </div>
           </details>
@@ -1437,7 +1211,7 @@
             >Booking &amp; Cancellation</a
           >
           <a href="../index.html#respect">Respect Massage</a>
-          <a href="../index.html#privacy">Privacy</a>
+          <a href="./privacy-policy.html">Online Privacy Policy</a>
           <a href="../index.html#accessibility">Accessibility</a>
         </div>
       </div>

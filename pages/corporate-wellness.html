@@ -1487,10 +1487,11 @@
                 <option>Organization-paid experience — 4 hours ($575)</option>
                 <option>Organization-paid experience — 6 hours ($800)</option>
               </select></div>
-            <div class="field full"><label for="details">Tell us about your plans *</label><textarea id="details"
+            <div class="field full"><label for="details">Tell us about your plans *</label><textarea id="details" aria-describedby="event-privacy-note"
                 name="Event Details" rows="4"
                 placeholder="Location, estimated number of participants, event type, schedule, or anything else you’d like us to know."
-                required></textarea></div>
+                required></textarea>
+              <p id="event-privacy-note">Please keep medical and payment card information out of this form.</p></div>
           </div>
           <div class="submit-row"><button class="button" type="submit">Send Inquiry <span
                 aria-hidden="true">→</span></button>
