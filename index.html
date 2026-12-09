@@ -4435,6 +4435,95 @@ body.flowtherapy-home #ft-soul-button {
     <link rel="stylesheet" href="./assets/css/making-flow.css" />
   
     <style id="fm-ways-warm-mobile-20261020">
+      .fm-home > .fm-header nav a,
+      .fm-home > .fm-header .fm-tools > .fm-btn {
+        font-size: 13px;
+      }
+
+      .fm-home > .fm-header .fm-tools {
+        font-size: 11px;
+      }
+
+      .fm-home #top .fm-hero-copy {
+        max-width: min(100%, 710px);
+        padding-block: clamp(2.75rem, 4.6vw, 4.75rem);
+      }
+
+      .fm-home #top .fm-eyebrow {
+        margin-bottom: 1rem;
+        letter-spacing: .19em;
+      }
+
+      .fm-home #top h1 {
+        max-width: 13ch;
+        margin-bottom: 1.15rem;
+        font-size: clamp(3.375rem, 5.4vw, 5.25rem);
+        font-weight: 600;
+        line-height: .94;
+        letter-spacing: -.045em;
+        text-wrap: balance;
+      }
+
+      .fm-home #top h1 {
+        color: #102b46;
+      }
+
+      .fm-home #top .fm-hero-finish em {
+        color: #8b531b;
+        font-weight: 500;
+      }
+
+      @media (min-width: 1101px) {
+        .fm-home #top .fm-hero-copy {
+          max-width: min(100%, 800px);
+        }
+
+        .fm-home #top h1 {
+          max-width: none;
+          font-size: clamp(3.25rem, 4.6vw, 4.85rem);
+          text-wrap: wrap;
+        }
+
+        .fm-home #top .fm-hero-finish {
+          display: block;
+        }
+      }
+
+      .fm-home #top .fm-health,
+      .fm-home #top .fm-tagline {
+        margin: 0;
+      }
+
+      .fm-home #top .fm-health {
+        font-size: clamp(1.35rem, 1.8vw, 1.6rem) !important;
+      }
+
+      .fm-home #top .fm-tagline {
+        margin-top: .5rem;
+        font-size: 1.18rem !important;
+      }
+
+      .fm-home #top .fm-swish {
+        width: 128px;
+        margin: 1.15rem 0 0;
+        border-top-color: #bf7b28;
+        filter: drop-shadow(0 0 5px #e3a34d) drop-shadow(0 0 9px #efbd7a99);
+      }
+
+      @media (max-width: 800px) {
+        .fm-home #top .fm-hero-copy {
+          padding-block: 1.9rem 1.65rem;
+        }
+
+        .fm-home #top h1 {
+          font-size: clamp(2.4rem, 9vw, 3.85rem);
+        }
+
+        .fm-home > studio-mobile-header #sm-nav a {
+          font-size: 1.0625rem;
+        }
+      }
+
       #flowhub .fm-resource-grid > .fm-resource-feature { padding: 0; }
       #flowhub .fm-resource-feature > a {
         display: flex;
@@ -4466,10 +4555,6 @@ body.flowtherapy-home #ft-soul-button {
       }
 
       @media (max-width: 640px) {
-        #flowhub .fm-resource-feature {
-          grid-column: 1 / -1;
-        }
-
         #flowhub .fm-resource-feature > a {
           align-items: center;
           padding: 14px 16px;
@@ -4487,7 +4572,7 @@ body.flowtherapy-home #ft-soul-button {
 
       @media (min-width: 1101px) {
         #flowhub .fm-resource-grid {
-          grid-template-columns: repeat(5, minmax(0, 1fr));
+          grid-template-columns: repeat(4, minmax(0, 1fr));
           padding-right: 0;
         }
       }
@@ -5024,7 +5109,7 @@ body.flowtherapy-home #ft-soul-button {
       <section id="top" class="fm-hero">
         <div class="fm-hero-copy">
           <p class="fm-eyebrow">TRAUMA-INFORMED THERAPEUTIC MASSAGE</p>
-          <h1>Discover the<br />Rhythm of <br class="fm-hero-desktop-break" />Relaxation</h1>
+          <h1>Discover the Rhythm <span class="fm-hero-finish">of <em>Relaxation</em></span></h1>
           <p class="fm-health">Massage is not a luxury—it’s healthcare.</p>
           <p class="fm-tagline">Better Bodywork Begins Here.</p>
           <span class="fm-swish" aria-hidden="true"></span>
@@ -5654,17 +5739,6 @@ body.flowtherapy-home #ft-soul-button {
               <a
                 href="https://squareup.com/customer-programs/enroll/wVzBEQMsip6B?utm_medium=copied-link&amp;utm_source=online"
                 >Join the Newsletter →</a
-              >
-            </article>
-            <article>
-              <svg viewBox="0 0 568 501" fill="none" stroke="currentColor" style="fill: none; stroke: currentColor;" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">
-                <path d="M123.121 33.6637C188.241 82.5526 258.281 181.681 284 234.873C309.719 181.681 379.759 82.5526 444.879 33.6637C491.866 -1.61183 568 -28.9064 568 57.9464C568 75.2916 558.055 203.659 552.222 224.501C531.947 296.954 458.067 315.434 392.347 304.249C507.222 323.8 536.444 388.56 473.333 453.32C353.473 576.312 301.061 422.461 287.631 383.039C285.169 375.812 284.017 372.431 284 375.306C283.983 372.431 282.831 375.812 280.369 383.039C266.939 422.461 214.527 576.312 94.6667 453.32C31.5556 388.56 60.7778 323.8 175.653 304.249C109.933 315.434 36.0535 296.954 15.7778 224.501C9.94525 203.659 0 75.2916 0 57.9464C0 -28.9064 76.1345 -1.61183 123.121 33.6637Z" fill="none" stroke="currentColor" />
-              </svg>
-              <h3>Bluesky</h3>
-              <p>Connect with FlowTherapy on Bluesky.</p>
-              <a
-                href="https://bsky.app/profile/flowtherapy.bsky.social"
-                >Follow on Bluesky →</a
               >
             </article>
             <article>
