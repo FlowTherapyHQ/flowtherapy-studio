@@ -439,7 +439,7 @@
         starts: "2026-12-04T17:00:00-06:00",
         ends: "2026-12-04T21:00:00-06:00",
         location: "Mary Kemp Center, 420 North Gray Street, Killeen, TX 76541",
-        signUp: "FlowChair Anywhere and FlowTable Mini Sessions."
+        signUp: "FlowChair Anywhere chair massage."
       },
       {
         id: "troy-christmas-on-main",
@@ -456,8 +456,8 @@
     const centralDay = new Intl.DateTimeFormat("en-US", {
       timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit"
     });
-    const fullDate = new Intl.DateTimeFormat("en-US", {
-      timeZone: zone, weekday: "long", month: "long", day: "numeric"
+    const eventDate = new Intl.DateTimeFormat("en-US", {
+      timeZone: zone, weekday: "short", month: "short", day: "numeric"
     });
     const clock = new Intl.DateTimeFormat("en-US", {
       timeZone: zone, hour: "numeric", minute: "2-digit"
@@ -521,10 +521,10 @@
         date.append(element("strong", dateKey(start).slice(-2)));
 
         const copy = element("div");
-        const hours = clock.formatRange(start, end);
+        const hours = clock.formatRange(start, end).replace(/:00\b/g, "").replace(/\s+/g, "\u00a0");
         copy.append(
           element("h3", event.name),
-          element("p", `${fullDate.format(start)} · ${hours}`),
+          element("p", `${eventDate.format(start)} · ${hours}`),
           element("p", event.location)
         );
         if (event.details) copy.append(element("p", event.details));
@@ -607,7 +607,7 @@
     const copy = element("div");
     copy.append(
       element("h3", event.name),
-      element("p", `${fullDate.format(start)}, ${dateKey(start).slice(0, 4)}`),
+      element("p", `${eventDate.format(start)}, ${dateKey(start).slice(0, 4)}`),
       element("p", event.location)
     );
     if (event.recap) copy.append(element("p", event.recap));
