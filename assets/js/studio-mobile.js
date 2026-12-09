@@ -38,11 +38,17 @@
   const nav = head.querySelector('nav'), button = head.querySelector('.sm-menu');
   function toggle(open){nav.hidden = !open;button.setAttribute('aria-expanded',String(open));}
   button.onclick = () => { if (player) player.open = false; toggle(nav.hidden); };
-  document.addEventListener('click', e => {if(!head.contains(e.target) || e.target.closest('#sm-nav a'))toggle(false);});
+  const player = head.querySelector('details');
+  const desktopPlayer = document.querySelector('.fm-header .soul-flow-player');
+  document.addEventListener('click', event => {
+    if (!head.contains(event.target) || event.target.closest('#sm-nav a')) toggle(false);
+    for (const details of [player, desktopPlayer]) {
+      if (details?.open && !details.contains(event.target)) details.open = false;
+    }
+  });
   document.addEventListener('keydown', e => {if(e.key==='Escape' && !nav.hidden){toggle(false);button.focus();}});
   let level = 0;
   head.querySelector('.sm-size').onclick = () => {level=(level+1)%3;document.body.style.setProperty('--sm-scale',String(1+level*.1));};
-  const player=head.querySelector('details');
   if (player) player.ontoggle=()=>{if(player.open) toggle(false); if(player.open && !player.querySelector('iframe'))player.insertAdjacentHTML('beforeend','<iframe title="Soul Flow playlist" width="100%" height="152" src="https://open.spotify.com/embed/playlist/35kOQC6udy7D7cbl1kyhpG"></iframe>');};
   document.documentElement.classList.add('sm-ready');
   function followHash(){
