@@ -8186,7 +8186,6 @@ body.flowtherapy-home #ft-soul-button {
                 action="https://formsubmit.co/Hello@DiscoverFlowTherapy.com"
                 id="ft-enrollment-form"
                 method="POST"
-                target="ft-enroll-submit-frame"
               >
                 <!-- FormSubmit honeypot: genuine visitors leave this blank. -->
                 <input
@@ -8203,7 +8202,6 @@ body.flowtherapy-home #ft-soul-button {
                   value="New FlowTherapy Enrollment Request"
                 />
                 <input name="_template" type="hidden" value="table" />
-                <input name="_captcha" type="hidden" value="false" />
                 <input
                   id="ft-enroll-plan-field"
                   name="Enrollment Selection"
@@ -8275,36 +8273,14 @@ body.flowtherapy-home #ft-soul-button {
                   ></label
                 >
                 <button class="ft-enroll-submit" type="submit">
-                  Submit Enrollment Request
+                  Continue to Verification
                 </button>
                 <p class="ft-enroll-fineprint">
-                  No payment is collected here. FlowTherapy will review your
+                  FormSubmit will verify your submission on the next page. No payment is collected here. FlowTherapy will review your
                   request and send the applicable agreement and next steps
                   before activation.
                 </p>
               </form>
-              <iframe
-                hidden=""
-                name="ft-enroll-submit-frame"
-                title="Enrollment submission"
-              ></iframe>
-            </div>
-            <div class="ft-enroll-success" hidden="" id="ft-enroll-success">
-              <p class="ft-enroll-kicker">ENROLLMENT REQUEST</p>
-              <h3>Your Flow is in motion.</h3>
-              <p>
-                Your enrollment request has been submitted. FlowTherapy will
-                follow up by email with your agreement and secure payment
-                instructions. Your plan will become active once your agreement
-                is completed and payment is received.
-              </p>
-              <button
-                class="ft-enroll-submit"
-                id="ft-enroll-done"
-                type="button"
-              >
-                Done
-              </button>
             </div>
           </div>
         </div>
@@ -8356,10 +8332,6 @@ body.flowtherapy-home #ft-soul-button {
           const modal = document.getElementById("ft-enroll-modal");
           const dialog = modal?.querySelector(".ft-enroll-dialog");
           const closeButton = modal?.querySelector(".ft-enroll-close");
-          const doneButton = document.getElementById("ft-enroll-done");
-          const form = document.getElementById("ft-enrollment-form");
-          const formView = document.getElementById("ft-enroll-form-view");
-          const successView = document.getElementById("ft-enroll-success");
           const planText = document.getElementById("ft-enroll-plan");
           const planField = document.getElementById("ft-enroll-plan-field");
           const priceField = document.getElementById("ft-enroll-price-field");
@@ -8465,8 +8437,6 @@ body.flowtherapy-home #ft-soul-button {
               planText.textContent = `${plan} — ${price}`;
               planField.value = plan;
               priceField.value = price;
-              formView.hidden = false;
-              successView.hidden = true;
               modal.hidden = false;
               document.body.classList.add("ft-modal-open");
               requestAnimationFrame(() =>
@@ -8481,7 +8451,6 @@ body.flowtherapy-home #ft-soul-button {
             document.body.classList.remove("ft-modal-open");
           };
           closeButton?.addEventListener("click", closeModal);
-          doneButton?.addEventListener("click", closeModal);
           modal?.addEventListener("click", (event) => {
             if (event.target === modal) closeModal();
           });
@@ -8489,44 +8458,6 @@ body.flowtherapy-home #ft-soul-button {
             if (event.key === "Escape" && modal && !modal.hidden) closeModal();
           });
 
-          form?.addEventListener("submit", async (event) => {
-            event.preventDefault();
-            const submit = form.querySelector('[type="submit"]');
-            let status = form.querySelector(".fm-submit-status");
-            if (!status) {
-              status = document.createElement("p");
-              status.className = "fm-submit-status";
-              status.setAttribute("role", "status");
-              form.append(status);
-            }
-            submit.disabled = true;
-            status.textContent = "Sending your enrollment request…";
-            try {
-              const response = await fetch(
-                form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"),
-                {
-                  method: "POST",
-                  body: new FormData(form),
-                  headers: { Accept: "application/json" },
-                },
-              );
-              const result = await response.json();
-              if (
-                !response.ok ||
-                !(result.success === true || result.success === "true")
-              )
-                throw new Error("Submission not confirmed");
-              formView.hidden = true;
-              successView.hidden = false;
-              form.reset();
-              status.textContent = "";
-            } catch (error) {
-              status.textContent =
-                "Your request could not be confirmed. Please try again or contact hello@discoverflowtherapy.com / 737-387-FLOW. Your entries are still here.";
-            } finally {
-              submit.disabled = false;
-            }
-          });
         })();
       </script>
       <!-- Signature Flow: visual selection only; booking is completed in Noterro. -->
