@@ -1270,8 +1270,8 @@
             <path d="M656 516C738 474 872 445 957 488C877 438 733 463 656 516Z" fill="currentColor"/>
           </svg></span></h1>
           <p class="hero-tagline">Wellness, Within Reach.</p>
-          <p class="hero-lede">Chair massage for workplaces and events.</p>
-          <p class="hero-note">Give your team or guests a chance to reset with short, seated massage sessions at your location.</p>
+          <p class="hero-lede">Contracted chair massage for workplaces and events.</p>
+          <p class="hero-note">Give your team or guests a chance to reset with short, fully clothed massage sessions at your location.</p>
           <div class="hero-action">
             <span class="gold-rule" aria-hidden="true"></span>
             <a class="button" href="#inquiry-form">Plan Your Chair Massage Event <span aria-hidden="true">→</span></a>
@@ -1290,8 +1290,8 @@
         <p class="service-area-intro">Bring FlowChair Anywhere to your workplace, conference, or community event across Central Texas.</p>
       </div>
       <div class="service-area-faq">
-        <details><summary>What kinds of events can book chair massage?</summary><p>FlowChair Anywhere is available by inquiry for workplace wellness days, conferences, employee appreciation events, and community gatherings across Central Texas.</p></details>
-        <details><summary>What should I include in a chair massage inquiry?</summary><p>Share your event date, venue address, approximate guest count, and the time you want massage available. Include any load-in or parking instructions you already have.</p></details>
+        <details><summary>What kinds of events can book chair massage?</summary><p>FlowChair Anywhere is available by inquiry for workplace wellness days, conferences, employee appreciation events, and funded community gatherings across Central Texas.</p></details>
+        <details><summary>What should I include in a chair massage inquiry?</summary><p>Share your event date, venue address, approximate guest count, and the time you want massage available. Include your funding arrangement and any load-in or parking instructions you already have.</p></details>
       </div>
       <div class="service-area-actions">
         <a class="service-area-secondary" href="./private-events.html">Explore Private Flow Events</a>
@@ -1326,7 +1326,7 @@
                 <path d="M3.5 19v-1.2a5.5 5.5 0 0 1 11 0V19zM14.5 14.3a4.4 4.4 0 0 1 6 4V19h-4" />
               </svg></span>
             <h3>Community</h3>
-            <p>Schools, civic gatherings, wellness initiatives, and public events.</p><span class="card-arrow"
+            <p>Schools, civic gatherings, and sponsored community wellness initiatives.</p><span class="card-arrow"
               aria-hidden="true"></span>
           </div>
         </article>
@@ -1348,6 +1348,7 @@
     </section>
 
     <section class="pricing-section wrap" id="pricing" aria-label="FlowChair pricing">
+      <div class="section-heading"><h2>Booking &amp; Event Requirements</h2><p>FlowChair Anywhere is available for contracted engagements, sponsored community events, and group bookings with a guaranteed minimum financial commitment. Individual-pay sessions are available at qualifying events with advance arrangements.</p><p>FlowTherapy no longer participates in vendor-style events without guaranteed compensation.</p></div>
       <div class="pricing-grid">
         <article class="price-panel individual" aria-labelledby="individual-title">
           <div class="panel-heading">
@@ -1358,7 +1359,7 @@
               </svg></span>
             <div>
               <h3 id="individual-title">Choose Your Flow</h3>
-              <p>Individual sessions </p>
+              <p>Individual-pay sessions at qualifying events with a guaranteed minimum financial commitment.</p>
             </div>
           </div>
           <ul class="price-list">
@@ -1376,7 +1377,7 @@
               </svg></span>
             <div>
               <h3 id="organization-title">Organization-Paid Experiences</h3>
-              <p>Reserve FlowChair for your team or gathering.</p>
+              <p>Reserve FlowChair for your team or gathering, including sponsor-funded events.</p>
             </div>
           </div>
           <ul class="price-list">
@@ -1411,7 +1412,7 @@
             </svg></span>
           <div>
             <h3>We Coordinate the Details</h3>
-            <p>We confirm availability, arrangements, and service options.</p>
+            <p>We confirm availability, funding arrangements, minimum commitment, and service options before booking.</p>
           </div>
         </article>
         <article class="step"><span class="step-number">3</span><span class="step-icon" aria-hidden="true"><svg
@@ -1478,18 +1479,19 @@
                 name="FlowChair Experience">
                 <option value="">Not sure yet</option>
                 <option>Workplace wellness</option>
-                <option>Community gathering</option>
+                <option>Funded community gathering</option>
                 <option value="Community sponsorship">Sponsor community chair massage sessions</option>
                 <option>Private event or conference</option>
-                <option> Individual sessions</option>
+                <option>Individual-pay sessions with guaranteed minimum</option>
                 <option>Organization-paid experience — 90 minutes ($225)</option>
                 <option>Organization-paid experience — 2 hours ($325)</option>
                 <option>Organization-paid experience — 4 hours ($575)</option>
                 <option>Organization-paid experience — 6 hours ($800)</option>
               </select></div>
+            <div class="field full"><label for="funding">Funding arrangement *</label><select id="funding" name="Funding Arrangement" required><option value="">Select a funding arrangement</option><option>Organization-paid</option><option>Sponsor-funded</option><option>Individual-pay with guaranteed minimum</option><option>Funding to be discussed</option></select></div>
             <div class="field full"><label for="details">Tell us about your plans *</label><textarea id="details" aria-describedby="event-privacy-note"
                 name="Event Details" rows="4"
-                placeholder="Location, estimated number of participants, event type, schedule, or anything else you’d like us to know."
+                placeholder="Location, estimated number of participants, event type, schedule, and proposed funding or guaranteed minimum."
                 required></textarea>
               <p id="event-privacy-note">Please keep medical and payment card information out of this form.</p></div>
           </div>
@@ -1555,6 +1557,7 @@
     const formStatus = document.getElementById("form-status");
     if (new URLSearchParams(window.location.search).get("interest") === "sponsorship") {
       document.getElementById("experience").value = "Community sponsorship";
+      document.getElementById("funding").value = "Sponsor-funded";
     }
     inquiryForm.addEventListener("submit", async (event) => {
       event.preventDefault();
