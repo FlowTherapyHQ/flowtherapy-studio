@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-        content="Find FlowChair Anywhere at upcoming community events across Central Texas.">
+        content="Find FlowChair Anywhere at funded community wellness events across Central Texas.">
   <title>FlowTherapy for the People | FlowTherapy Massage Co.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -375,7 +375,7 @@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <h1 id="page-title">FlowTherapy <em>for the People</em></h1>
-        <p>Find FlowChair Anywhere at community events across Central Texas.</p>
+        <p>Find FlowChair Anywhere at community wellness events across Central Texas. Future engagements are hosted through sponsorship, contracted services, or guaranteed minimum commitments.</p>
       </div>
       <img id="community-photo" hidden
            alt="Illustration of chair massage at an outdoor community market">
@@ -418,7 +418,7 @@
     <div class="wrap event-actions">
       <section class="action-card">
         <h2>Bring FlowChair to your event</h2>
-        <p>Offer short chair massage sessions at your market, workplace, or community gathering.</p>
+        <p>Bring funded chair massage to your workplace or community gathering through a contracted engagement, sponsorship, or guaranteed minimum commitment.</p>
         <a class="button" href="corporate-wellness.html#inquiry-form">Request FlowChair <span aria-hidden="true">→</span></a>
       </section>
       <section class="action-card">
@@ -430,7 +430,7 @@
   </footer>
 
   <script>
-    // Add only confirmed public events. Use the Central Time offset for each event date.
+    // Add only confirmed public events with guaranteed compensation for future engagements. Use the Central Time offset for each event date.
     const events = [
       {
         id: "killeen-holiday-market",
@@ -443,11 +443,11 @@
       },
       {
         id: "troy-christmas-on-main",
-        url: "https://www.eventbrite.com/e/the-original-christmas-on-main-market-troy-tx-tickets-2000538055176",
-        name: "Christmas on Main Market",
-        starts: "2026-12-12T09:00:00-06:00",
-        ends: "2026-12-12T15:00:00-06:00",
-        location: "201 E. Main St., Troy, TX",
+        url: "https://www.facebook.com/events/1682834342713875/",
+        name: "Christmas on Main Street & Parade 2026",
+        starts: "2026-12-12T14:00:00-06:00",
+        ends: "2026-12-12T19:00:00-06:00",
+        location: "Troy First Assembly of God, 722 W. Main St., Troy, TX",
         details: "Stop by the FlowChair Anywhere booth for seated chair massage."
       }
     ];
@@ -500,7 +500,7 @@
     function renderEvents(upcoming) {
       eventList.replaceChildren();
       if (!upcoming.length) {
-        eventList.append(element("p", "New FlowChair pop-ups will appear here once confirmed."));
+        eventList.append(element("p", "Future funded community engagements will appear here once confirmed."));
         return;
       }
 
