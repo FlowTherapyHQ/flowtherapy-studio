@@ -725,15 +725,19 @@
             }
 
             .hero .cta {
-                background: linear-gradient(115deg, #e9c387, #f4daac 48%, #d7aa67);
-                border-color: #f2d29b;
-                color: #101827;
-                box-shadow: 0 3px 16px #03071280, inset 0 1px #fff3d780;
+                background: linear-gradient(125deg, #ffffff20, transparent 29%, #ffffff09 34%, transparent 43%, #ffffff06 80%, #ffffff20);
+                -webkit-backdrop-filter: blur(1.2px) saturate(118%);
+                backdrop-filter: blur(1.2px) saturate(118%);
+                color: #fffaf0;
+                border: 1px solid #f4cb89;
+                text-shadow: 0 1px 4px #020917;
+                box-shadow: inset 0 1px 1px #ffffff6b, inset 0 -1px 2px #ffffff25, inset 2px 0 5px #fff1, 0 5px 12px #02081545;
             }
 
             .hero .cta:hover,
             .hero .cta:focus-visible {
-                box-shadow: 0 0 18px #dfb57655, inset 0 1px #fff3d780;
+                border-color: #ffe2ab;
+                box-shadow: inset 0 1px 1px #ffffff85, inset 0 0 10px #ffdda52e, 0 0 6px #ffcf8166, 0 0 22px #efb75859;
             }
 
             #sessions > h2::after {
@@ -772,6 +776,14 @@
                 display: none;
             }
 
+            .bloom-accent { opacity: .32; }
+            @media (prefers-reduced-motion: no-preference) {
+                .bloom-accent { animation: bloom-turn 15s ease-in-out var(--phase) infinite; }
+                @keyframes bloom-turn {
+                    0%, 33.333%, 100% { opacity: .14; }
+                    16.667% { opacity: .98; }
+                }
+            }
             .diamond-glint {
                 opacity: var(--glint-low);
                 animation: diamond-light var(--glint-period) var(--glint-delay) ease-in-out infinite;
@@ -865,8 +877,24 @@
                 <circle cx="705" cy="735" r="1.15" opacity="0.22"/>
                 <circle cx="606" cy="764" r="1.45" opacity="0.18"/>
                 <circle cx="659" cy="787" r="1.75" opacity="0.27"/>
-                <circle cx="916" cy="811" r="1.15" opacity="0.34"/>
-                <circle cx="913" cy="859" r="1.45" opacity="0.22"/>
+                <use href="#diamond-glint" transform="translate(916 811) scale(.39)" opacity=".76"/>
+                <g opacity=".82">
+                    <use href="#diamond-glint" transform="translate(901 526) scale(.31)"/>
+                    <use href="#diamond-glint" transform="translate(809 598) scale(.36)"/>
+                    <use href="#diamond-glint" transform="translate(856 645) scale(.33)"/>
+                    <use href="#diamond-glint" transform="translate(919 694) scale(.26)"/>
+                    <use href="#diamond-glint" transform="translate(873 736) scale(.29)"/>
+                </g>
+                <use href="#diamond-glint" transform="translate(913 859) scale(1.35)" class="bloom-accent" style="--phase:-4.5s"/>
+                <g opacity=".72">
+                    <use href="#diamond-glint" transform="translate(897 145) scale(.72)"/>
+                    <use href="#diamond-glint" transform="translate(618 445) scale(.72)"/>
+                    <use href="#diamond-glint" transform="translate(809 547) scale(.72)"/>
+                    <use href="#diamond-glint" transform="translate(657 787) scale(.72)"/>
+                </g>
+                <use href="#diamond-glint" transform="translate(674 268) scale(1.45)" class="bloom-accent" style="--phase:-2s"/>
+                <use href="#diamond-glint" transform="translate(866 573) scale(1.45)" class="bloom-accent" style="--phase:-12s"/>
+                <use href="#diamond-glint" transform="translate(705 735) scale(1.45)" class="bloom-accent" style="--phase:-7s"/>
             </g>
         </svg>
         <svg class="flower-glints desktop-glints" viewBox="0 0 941 1672" preserveAspectRatio="none" aria-hidden="true">
