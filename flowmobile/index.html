@@ -4,9 +4,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>FlowMobile | In-Home &amp; Hotel Massage in Downtown Austin, TX</title>
+        <title>FlowMobile | In-Home &amp; Hotel Massage in Downtown &amp; Northwest Austin, TX</title>
         <meta name="description"
-            content="Therapeutic massage at your Downtown Austin home, office, or hotel suite. Explore FlowMobile sessions, rates, and evening and weekend appointments.">
+            content="Therapeutic massage at your home, office, or hotel suite in Downtown or Northwest Austin. Explore FlowMobile sessions, rates, and evening and weekend appointments.">
         <link rel="canonical" href="https://discoverflowtherapy.com/flowmobile/">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="FlowTherapy Massage Co.">
@@ -369,10 +369,6 @@
                 font: 400 clamp(1.6rem, 4vw, 2rem)/1.15 Georgia, serif
             }
 
-            .recovery-caption {
-                margin: 0 0 .8rem
-            }
-
             .recovery-tools {
                 margin: 0;
                 color: #d5c8b9;
@@ -671,13 +667,7 @@
                 }
             }
 
-            .hero p.credentials:has(+ .hero-availability) {
-                margin-bottom: .2rem
-            }
-
-            .hero p.hero-availability {
-                margin-top: 0
-            }
+            .hero p.credentials {font-size:clamp(.85rem, 4.55vw, 1rem);line-height:1.55}
 
             @media(min-width:1050px) {
                 .hero-heading-second {
@@ -813,6 +803,23 @@
                 .diamond-glint { animation: none; opacity: .42; }
             }
 
+
+            .hero .welcome {
+                width: fit-content;
+                border-left: 2px solid #e9c387;
+                padding: .1rem 0 .1rem 1rem;
+                margin: 0 0 clamp(1.4rem,3vw,2.6rem);
+                font-size: clamp(.95rem,1.45vw,1.14rem);
+                line-height: 1.45;
+                text-wrap: pretty;
+            }
+            .welcome strong, .payment-strip strong {color:#f1ce97}
+            .welcome small {display:block;font-size:.89em;margin-top:.25rem}
+            .payment-strip p {max-width: 60rem;line-height:1.6}
+            .hero {padding-top:clamp(1.5rem,3vw,3rem)}
+            @media (max-width:600px){.hero .welcome{padding-left:.75rem;margin-bottom:1.5rem}}
+        .recovery-inner {max-width:39rem}
+            .recovery-tools span {white-space:nowrap}
         </style>
     </head>
 
@@ -875,15 +882,18 @@
                 </div>
                 <div class="opening">
                     <section class="hero">
+                        <div class="welcome">
+                            New to FlowTherapy? <strong>Enjoy $20 off your first session.</strong>
+                            <small>Your FlowStart discount applies at session checkout.</small>
+                        </div>
                         <p class="tag">FlowMobile &middot; In-Home, Office &amp; Hotel Massage</p>
                         <h1>Therapeutic Massage, <span class="hero-heading-second">Wherever You Are.</span></h1>
                         <p>Your licensed FlowTherapist brings therapeutic bodywork from FlowTherapy Massage Co. straight to
                             your home, office, or hotel suite—with Recovery Lab tools included at no extra charge.</p>
                         <p class="credentials">
                             Licensed &amp; Insured<br>
-                            Downtown Austin &amp; Surrounding Areas
-                        </p>
-                        <p class="credentials hero-availability">Evening &amp; weekend appointments available</p>
+                            Downtown &amp; Northwest Austin<br>
+                            Evening &amp; Weekend sessions available</p>
                         <div class="actions"><a class="cta" href="#sessions">View Sessions &amp; Rates</a></div>
                     </section>
                     <section class="intro">
@@ -891,14 +901,13 @@
                         <p>Choose a 45- to 90-minute session. Your licensed FlowTherapist brings a heated table, fresh
                             linens, and prepares your space for comfort—handling all setup and cleanup so you can stay
                             relaxed after your session.</p>
-                        <p><strong>Complimentary Recovery Lab Tools</strong> &middot; Hot towels, hot stones, glide cupping,
-                            and Rapid Flow Release (percussion).</p>
+
                     </section>
                     <section class="section" id="sessions">
                         <h2>Choose your session</h2>
                     <ul>
-    <li>Session rates include travel and mobile setup.</li>
-    <li>Clients are responsible for valet or paid garage parking where required.</li>
+    <li>Travel and mobile setup are included in your session rate.</li>
+    <li>Complimentary, street, or validated parking is preferred. Clients are responsible for required valet or garage fees.</li>
     <li>Gratuity is optional.</li>
     </ul>
                         <p class="arrival-faq"><button type="button" class="faq-trigger" data-policy="faq"
@@ -970,24 +979,23 @@
             <section class="section recovery-lab" id="recovery-lab" aria-labelledby="recovery-title">
                 <div class="recovery-inner">
                     <h2 id="recovery-title">Recovery Lab</h2>
-                    <p class="recovery-caption">Available at no extra charge with your session.</p>
-                    <p class="recovery-tools">Hot towels &middot; Hot stones &middot; Glide cupping &middot; Rapid Flow
-                        Release (percussion)</p>
+                    <p class="recovery-tools"><span>Hot towels</span> &middot; <span>Hot stones</span> &middot; <span>Glide cupping</span> &middot; <span>Rapid Flow Release</span></p>
                 </div>
             </section>
             <section class="payment-strip" aria-labelledby="payment-title">
                 <h2 id="payment-title">Payment methods</h2>
-                <p>Cash &middot; Credit and debit cards &middot; Venmo</p>
+                <p><strong>Online deposit (50%)</strong> &middot; Credit or debit card at booking.</p>
+                <p><strong>Remaining balance</strong> &middot; Credit or debit card, Venmo, or cash at session checkout.</p>
             </section>
         </main>
         <footer class="site-footer">
             <div class="footer-inner">
                 <div class="footer-copy">
                     <p class="footer-brand">FlowTherapy Massage Co.</p>
-                    <p>FlowMobile serves Downtown Austin and surrounding communities. Confirm service at your address during
+                    <p>FlowMobile serves Downtown Austin, Northwest Austin, and surrounding communities. Confirm service at your address during
                         online booking.</p>
                     <p>Evening and weekend appointments are available.</p>
-                    <p>Questions? Call or text <a href="tel:+17373873569">737-387-FLOW</a> or email <a
+                    <p>Call or text daily from 9:00 AM to 9:00 PM at <a href="tel:+17373873569">737-387-FLOW</a> or email <a
                             href="mailto:hello@discoverflowtherapy.com">hello@discoverflowtherapy.com</a>.</p>
                     <nav aria-label="Policies">
                         <button type="button" data-policy="booking">Booking &amp; Cancellation</button>
@@ -1025,44 +1033,38 @@
                     your appointment.</p>
             </section>
             <section>
-                <h3>How do I share building access or parking instructions?</h3>
-                <p>Include the hotel or building name, the best entrance, and any concierge or visitor parking instructions
-                    in your booking notes. If you need to share a temporary entry code or your instructions change, text <a
-                        href="sms:+17373873569">737-387-FLOW</a> before your visit.</p>
-            </section>
-            <section>
-                <h3>How does valet or garage parking work?</h3>
-                <p>Tell us which garage or valet entrance to use and whether guest parking can be validated. If paid parking
-                    or valet is required, let us know how you would like to handle payment before arrival.</p>
+                <h3>Where should I share parking and entry details?</h3>
+                <p>Use your booking notes to tell us where to park, which entrance to use, and whether parking can be validated. For last-minute changes or a temporary entry code, text <a href="sms:+17373873569">737-387-FLOW</a>.</p>
             </section>
             <section>
                 <h3>What space should I have ready?</h3>
-                <p>Choose a private, reasonably quiet area with a clear path from the entrance and enough room for the
-                    massage table and your FlowTherapist to move around it.</p>
+                <p>Aim for <strong>8 ft × 10 ft of clear floor space</strong> in a private, quiet area with a clear path from the entrance.</p>
             </section>
         </template>
         <template id="booking-policy">
             <section>
-                <h2>Booking &amp; payment</h2>
-                <p>Appointments are booked through Noterro. FlowMobile appointments are paid in full at booking.</p>
+                <h2>Booking &amp; Advance Notice</h2>
+                <p><strong>Advance booking</strong> &middot; Please book at least <strong>3 hours in advance</strong> so your FlowTherapist has time to prepare and travel to your location. Immediate or within-the-hour arrival is not guaranteed.</p>
+                <p><strong>Support hours</strong> &middot; Call or text <a href="tel:+17373873569">737-387-FLOW</a> daily between 9:00 AM and 9:00 PM. We’ll answer messages received after 9:00 PM the next morning.</p>
             </section>
             <section>
-                <h2>Cancellations &amp; no-shows</h2>
-                <p>For FlowMobile, cancel or reschedule at least 24 hours before your appointment for a full refund or free
-                    rescheduling. FlowMobile cancellations within 24 hours are nonrefundable. Contact FlowTherapy as soon as
-                    you know you cannot attend.</p>
+                <h2>Payment &amp; Deposits</h2>
+                <p><strong>50% deposit at booking</strong> &middot; A 50% deposit by credit or debit card reserves your appointment through Noterro and applies toward your total. By booking, you authorize FlowTherapy to keep your card on file for remaining balances or applicable no-show fees.</p>
+                <p><strong>Remaining balance</strong> &middot; Pay the remaining 50% at session checkout by credit or debit card, Venmo, or cash. Eligible first-time clients receive $20 off that balance with FlowStart.</p>
             </section>
             <section>
-                <h2>Arrival &amp; appointment time</h2>
-                <p>Please arrive on time and complete your intake forms before your appointment. Late arrivals may shorten
-                    your session so the next appointment can begin on time. Your appointment will end at its scheduled time.
-                </p>
+                <h2>Cancellations &amp; No-Shows</h2>
+                <p><strong>More than 4 hours before your appointment</strong> &middot; Receive a full deposit refund or reschedule at no charge.</p>
+                <p><strong>4 hours or less before your appointment</strong> &middot; If you cancel, you forfeit your 50% deposit. We waive the remaining balance. Appointments booked within this window have a nonrefundable deposit once confirmed.</p>
+                <p><strong>No-shows</strong> &middot; If your FlowTherapist arrives and cannot reach you or gain building or room access within <strong>15 minutes of your scheduled start time</strong>, the appointment is considered a no-show. The full session fee applies. We’ll charge the remaining balance to your authorized card on file.</p>
+            </section>
+            <section>
+                <h2>Before Your FlowTherapist Arrives</h2>
+                <p>Please complete your intake forms in advance. To enjoy your full session, be ready to welcome your FlowTherapist at your scheduled start time. If access is delayed, your session will still end at the scheduled time.</p>
             </section>
             <section>
                 <h2>Illness &amp; rescheduling</h2>
-                <p>Please contact FlowTherapy promptly if you are experiencing a contagious illness or symptoms that could
-                    affect a safe session. Please do not attend while contagious. Late-cancellation exceptions for illness
-                    may be considered individually.</p>
+                <p>If you may be contagious, please contact FlowTherapy as soon as possible to reschedule before your FlowTherapist travels to you. We consider exceptions to the late cancellation policy for illness on a case-by-case basis.</p>
             </section>
             <section>
                 <h2>Comfort, consent &amp; professional boundaries</h2>
