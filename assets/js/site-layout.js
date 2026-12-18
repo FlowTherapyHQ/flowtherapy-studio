@@ -13,7 +13,7 @@
         alt="FlowTherapy Massage Co."
       />
       <p>FlowTherapy Massage Co.</p>
-      <p>Discover the Rhythm of Relaxation.</p>
+      <p>Discover the Rhythm <br class="rhythm-break">of Relaxation.</p>
     </div>
 
     <div>
@@ -58,7 +58,7 @@
   <div class="flow-legal">
     <p>
       © <span id="footer-year">2026</span> FlowTherapy Massage Co.
-      &nbsp; | &nbsp; Better Bodywork Begins Here.
+      <span class="footer-divider">&nbsp; | &nbsp;</span> <span class="footer-motto">Better Bodywork Begins Here.</span>
     </p>
 
   </div>
