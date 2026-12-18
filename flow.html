@@ -27,7 +27,7 @@
     body {
       min-height: 100vh;
       margin: 0;
-      padding: 26px 18px;
+      padding: 0;
       display: grid;
       place-items: center;
       color: var(--navy);
@@ -36,7 +36,7 @@
         var(--paper);
       font-family: Inter, Arial, sans-serif;
     }
-    main { width: min(100%, 510px); }
+    main { width: min(calc(100% - 36px), 510px); margin:26px auto; }
     .brand {
       display: flex;
       justify-content: center;
@@ -124,7 +124,7 @@
     .contact a { color: var(--blue-deep); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .rule { width: 54px; height: 2px; margin: 22px auto 0; background: linear-gradient(90deg, #f0d18c, var(--gold), #f0d18c); }
     @media (max-width: 390px) {
-      body { padding: 20px 14px; }
+      main { width:min(calc(100% - 28px), 510px); margin:20px auto; }
       .choice { grid-template-columns: 42px minmax(0, 1fr) 18px; gap: 11px; padding-inline: 13px; }
       .icon { width: 42px; height: 42px; }
       .choice-copy strong { font-size: .95rem; }
@@ -136,13 +136,11 @@
   </style>
 <link rel="stylesheet" href="/assets/css/studio-mobile.css">
 <script defer src="/assets/js/studio-mobile.js"></script>
+<link rel="stylesheet" href="/assets/css/flow-footer.css">
 </head>
 <body>
 <studio-mobile-header></studio-mobile-header>
   <main>
-    <a class="brand" href="https://discoverflowtherapy.com/" aria-label="FlowTherapy home">
-      <img src="./assets/images/flowtherapy-logo.png" alt="FlowTherapy Massage Co." />
-    </a>
     <header class="intro">
       <p class="eyebrow">Personalized. Therapeutic. Restorative.</p>
       <h1>Find Your Flow.</h1>
@@ -178,6 +176,64 @@
     <p class="contact">Questions? Call or text <a href="tel:7373873569">737-387-FLOW</a></p>
     <div class="rule" aria-hidden="true"></div>
   </main>
+<footer id="flow-footer">
+  <div class="flow-columns">
+    <div class="flow-brand">
+      <img
+        src="/assets/images/flowtherapy-logo.png"
+        alt="FlowTherapy Massage Co."
+      />
+      <p>FlowTherapy Massage Co.</p>
+      <p>Discover the Rhythm of Relaxation.</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="/pages/client-forms.html">Client Forms</a>
+      <a href="https://discoverflowtherapy.com/pages/flowmobile.html">FlowMobile</a>
+      <a href="/pages/corporate-wellness.html">FlowChair Anywhere</a>
+      <a href="/pages/private-events.html">Private Flow Events</a>
+      <a href="/pages/for-the-people.html">FlowTherapy for the People</a>
+    </div>
+
+    <div>
+      <h3>Contact</h3>
+      <a href="tel:7373873569">737-387-FLOW (call or text)</a>
+      <a href="fax:5122331764">512-233-1764 (fax)</a>
+      <a href="mailto:hello@discoverflowtherapy.com">
+        hello@discoverflowtherapy.com
+      </a>
+      <h3 class="payment-title">Accepted Payments</h3>
+      <span>Cash &middot; Credit &amp; Debit Cards &middot; Venmo</span>
+    </div>
+
+    <div>
+      <h3>Policies</h3>
+      <a
+        href="/pages/booking-cancellation.html"
+      >Booking &amp; Cancellation</a>
+      <a href="/index.html#respect-dialog">
+  Respect Massage
+</a>
+
+<a href="/pages/privacy-policy.html">
+  Online Privacy Policy
+</a>
+
+<a href="/index.html#accessibility-dialog">
+  Accessibility
+</a>
+    </div>
+  </div>
+
+  <div class="flow-legal">
+    <p>
+      © <span id="footer-year">2026</span> FlowTherapy Massage Co.
+      &nbsp; | &nbsp; Better Bodywork Begins Here.
+    </p>
+
+  </div>
+</footer>
 <studio-mobile-footer id="studio-contact"></studio-mobile-footer>
 </body>
 </html>

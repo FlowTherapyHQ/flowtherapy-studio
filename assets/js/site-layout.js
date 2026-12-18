@@ -1,166 +1,78 @@
 "use strict";
 
 /* =========================================================
-   FLOWHUB SHARED HEADER AND FOOTER
+   FLOWHUB SHARED FOOTER
    ========================================================= */
 
 (function () {
-  const currentPath = window.location.pathname.toLowerCase();
+  const footerHTML = `<footer id="flow-footer">
+  <div class="flow-columns">
+    <div class="flow-brand">
+      <img
+        src="/assets/images/flowtherapy-logo.png"
+        alt="FlowTherapy Massage Co."
+      />
+      <p>FlowTherapy Massage Co.</p>
+      <p>Discover the Rhythm of Relaxation.</p>
+    </div>
 
-  function getActiveSection() {
-    if (
-      currentPath === "/" ||
-      currentPath.endsWith("/index.html")
-    ) {
-      return "home";
-    }
+    <div>
+      <h3>Quick Links</h3>
+      <a href="/pages/client-forms.html">Client Forms</a>
+      <a href="https://discoverflowtherapy.com/pages/flowmobile.html">FlowMobile</a>
+      <a href="/pages/corporate-wellness.html">FlowChair Anywhere</a>
+      <a href="/pages/private-events.html">Private Flow Events</a>
+      <a href="/pages/for-the-people.html">FlowTherapy for the People</a>
+    </div>
 
-    if (currentPath.includes("/forms.html")) {
-      return "forms";
-    }
-
-    if (currentPath.includes("/aftercare.html")) {
-      return "aftercare";
-    }
-if (currentPath.includes("/body-map.html")) {
-  return "flowmap";
-}
-    /*
-      Individual FlowNotes articles and category pages
-      will highlight FlowNotes.
-    */
-    if (
-      currentPath.includes("/flownotes.html") ||
-      currentPath.includes("/articles/") ||
-      currentPath.includes("/categories/")
-    ) {
-      return "flownotes";
-    }
-
-    if (
-      currentPath.includes("/flowresources-redesign.html") ||
-      currentPath.includes("/flowresources-backup.html")
-    ) {
-      return "flowresources";
-    }
-
-    /*
-      Specialized program pages will highlight
-      Wellness Programs.
-    */
-    if (
-      currentPath.includes("/wellness-programs.html") ||
-      currentPath.includes("/flowpass.html") ||
-      currentPath.includes("/spaflow.html") ||
-      currentPath.includes("/veterans.html") ||
-      currentPath.includes("/corporate-wellness.html")
-    ) {
-      return "programs";
-    }
-
-    if (currentPath.includes("/faq.html")) {
-      return "faq";
-    }
-
-    /*
-      Contact, inquiry, and confirmation pages
-      will highlight Contact FlowTherapy.
-    */
-    if (
-      currentPath.includes("/contact.html") ||
-      currentPath.includes("/inquiry.html") ||
-      currentPath.includes("/thank-you.html")
-    ) {
-      return "contact";
-    }
-
-    return "";
-  }
-
-  const activeSection = getActiveSection();
-
-  function activeClass(sectionName) {
-    return activeSection === sectionName ? ' class="active"' : "";
-  }
-
-  const headerHTML = `
-    <header class="header">
-      <div class="logo">
-        <a href="/index.html" aria-label="Return to the FlowHub homepage">
-          <img
-            src="/assets/images/flowhub-horizontal.png"
-            alt="FlowHub wellness portal logo"
-            title="FlowHub"
-          />
-        </a>
-      </div>
-
-      <div class="subtitle">Your Wellness Portal</div>
-
-      <nav class="nav" aria-label="Main navigation">
-        <a href="/index.html"${activeClass("home")}>Home</a>
-
-        <a href="/pages/forms.html"${activeClass("forms")}>
-          Forms
-        </a>
-
-        <a href="/pages/aftercare.html"${activeClass("aftercare")}>
-       Aftercare
+    <div>
+      <h3>Contact</h3>
+      <a href="tel:7373873569">737-387-FLOW (call or text)</a>
+      <a href="fax:5122331764">512-233-1764 (fax)</a>
+      <a href="mailto:hello@discoverflowtherapy.com">
+        hello@discoverflowtherapy.com
       </a>
+      <h3 class="payment-title">Accepted Payments</h3>
+      <span>Cash &middot; Credit &amp; Debit Cards &middot; Venmo</span>
+    </div>
 
-      <a href="/pages/body-map.html"${activeClass("flowmap")}>
-      FlowMap
-      </a>
+    <div>
+      <h3>Policies</h3>
+      <a
+        href="/pages/booking-cancellation.html"
+      >Booking &amp; Cancellation</a>
+      <a href="/index.html#respect-dialog">
+  Respect Massage
+</a>
 
-      <a href="/pages/flownotes.html"${activeClass("flownotes")}>
-       FlowNotes
-        </a>
+<a href="/pages/privacy-policy.html">
+  Online Privacy Policy
+</a>
 
-        <a
-          href="/pages/flowresources-redesign.html"
-          ${activeClass("flowresources")}
-        >
-          FlowResources
-        </a>
+<a href="/index.html#accessibility-dialog">
+  Accessibility
+</a>
+    </div>
+  </div>
 
-        <a
-          href="https://discoverflowtherapy.com/#ways"
-          ${activeClass("programs")}
-        >
-          Wellness Programs
-        </a>
+  <div class="flow-legal">
+    <p>
+      © <span id="footer-year">2026</span> FlowTherapy Massage Co.
+      &nbsp; | &nbsp; Better Bodywork Begins Here.
+    </p>
 
-        <a href="/pages/faq.html"${activeClass("faq")}>
-          FAQ
-        </a>
-
-        <a href="/index.html#studio-contact"${activeClass("contact")}>
-          Contact FlowTherapy
-        </a>
-      </nav>
-    </header>
-  `;
-
-  const footerHTML = `
-    <footer class="footer">
-      <nav class="footer-nav" aria-label="Quick Links"><a href="/index.html">Home</a><a href="/pages/client-forms.html">Client Forms</a><a href="/pages/flowmobile.html">FlowMobile</a><a href="/pages/corporate-wellness.html">FlowChair Anywhere</a><a href="/pages/private-events.html">Private Flow Events</a><a href="/pages/for-the-people.html">FlowTherapy for the People</a></nav>
-
-      <p>
-        &copy; FlowTherapy • Move Better. Feel Better. Live Better.
-      </p>
-    </footer>
-  `;
+  </div>
+</footer>`;
 
   function insertSharedLayout() {
     const headerTarget = document.getElementById("site-header");
     const footerTarget = document.getElementById("site-footer");
 
-    if (headerTarget) {
-      headerTarget.innerHTML = headerHTML;
-    }
+
 
     if (footerTarget) {
-      footerTarget.innerHTML = footerHTML;
+      footerTarget.outerHTML = footerHTML;
+      document.head.insertAdjacentHTML("beforeend",'<link rel="stylesheet" href="/assets/css/flow-footer.css">');
     }
   }
 
