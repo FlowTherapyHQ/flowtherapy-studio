@@ -104,6 +104,8 @@
       </div>
     </header>
   `;
+  // FlowChair uses a streamlined masthead without the Soul Flow playlist.
+  if (flowChair) root.querySelector('.soul-flow-player')?.remove();
   const legacy = document.querySelector('body > .fm-header, .private-events-inner > .preview-header, body > header, #site-header');
   const mobile = document.querySelector('studio-mobile-header');
   if (legacy && legacy.parentElement===document.body) legacy.replaceWith(header);
@@ -125,15 +127,15 @@
     size.setAttribute('aria-pressed',String(active));
     html.style.fontSize=active?'125%':initialSize;
   });
-  player.addEventListener('toggle',()=>{
+  player?.addEventListener('toggle',()=>{
     const frame=player.querySelector('iframe');
     if(player.open && !frame.src) frame.src=frame.dataset.src;
   });
   document.addEventListener('click',e=>{
-    if(player.open && !e.composedPath().includes(player)) player.open=false;
+    if(player?.open && !e.composedPath().includes(player)) player.open=false;
   });
   document.addEventListener('keydown',e=>{
-    if(e.key==='Escape' && player.open){player.open=false;player.querySelector('summary').focus()}
+    if(e.key==='Escape' && player?.open){player.open=false;player.querySelector('summary').focus()}
   });
   document.documentElement.classList.add('sm-ready');
   function followHash(){
